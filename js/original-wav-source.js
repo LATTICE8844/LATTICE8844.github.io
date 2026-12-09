@@ -1,6 +1,6 @@
 // Transport only: the existing audio element, decoder, controls and analyser play
-// the original WAV. Chromium streams ranges; WebKit/other browsers use native
-// file Blobs because large synthetic media streams are not portable to WebKit.
+// the original WAV. Published complete WAVs use the browser's native HTTP ranges.
+// The earlier piece/file transports remain available for the protected baseline.
 export function createOriginalWavSource(view = globalThis) {
   let transport = null, config = null, active = null, requested = null, warming = null;
   const files = new Map(), loads = new Map();
@@ -50,6 +50,7 @@ export function createOriginalWavSource(view = globalThis) {
       if (!original) throw new Error('Original audio not found');
       if (!view.navigator?.storage?.getDirectory || !view.Worker) throw new Error('Original audio disk cache unavailable');
       const file = await cachedFile(name, original, new URL(data.assetBase, view.location.href).href, abort.signal);
+      if (abort.signal.aborted) throw new Error('Original audio request cancelled');
       if (file.size !== original.bytes) throw new Error('Original WAV size mismatch');
       const blob = new view.Blob([file], { type: 'audio/wav' });
       const url = view.URL.createObjectURL(blob); files.set(name, url); prune(); return url;
@@ -76,6 +77,18 @@ export function createOriginalWavSource(view = globalThis) {
     return transport;
   };
   const source = track => {
+    if (track.originalStreamSrc && view.isSecureContext) {
+      requested = key(track);
+      if (warming !== requested) warming = null;
+      prune();
+      // A prepared next song is already complete; arbitrary jumps use native
+      // HTTP ranges immediately instead of waiting for a whole-file download.
+      const prepared = files.get(requested);
+      if (prepared) return prepared;
+      const pending = loads.get(requested);
+      if (pending) { pending.abort.abort(); loads.delete(requested); }
+      return track.originalStreamSrc;
+    }
     if (!track.originalSrc || !canLoad()) return track.src;
     requested = key(track);
     if (warming !== requested) warming = null;
@@ -89,9 +102,9 @@ export function createOriginalWavSource(view = globalThis) {
   };
   source.activate = track => { active = key(track); requested = null; prune(); };
   source.warm = track => {
-    if (!track?.originalSrc || !canLoad() || streamReady) return;
+    if (!track?.originalSrc || !canLoad() || (streamReady && !track.originalStreamSrc)) return;
     warming = key(track); prune();
-    Promise.resolve(file(track)).catch(() => {});
+    return Promise.resolve(file(track)).catch(() => {});
   };
   // Keep the single next-song preparation through Pause/Stop for quick resume.
   // Selecting a different song still aborts stale requests and revokes unused URLs.

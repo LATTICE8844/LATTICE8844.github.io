@@ -102,9 +102,11 @@ export class AudioPlayer {
     });
     this.audio.addEventListener("play", () => {
       this.setState("playing");
-      originalWavSource.warm(this.tracks[(this.index + 1) % TRACKS.length]);
       this.tick();
     });
+    this.audio.addEventListener("playing", () =>
+      this.prepareNextTrack(this.tracks[(this.index + 1) % TRACKS.length]),
+    );
     this.audio.addEventListener("pause", () => {
       this.setState(this.audio.currentTime === 0 ? "stopped" : "paused");
       cancelAnimationFrame(this.animation);
@@ -141,6 +143,20 @@ export class AudioPlayer {
       this.audio.pause();
       if (this.audioContext?.state === "running") this.audioContext.suspend();
     });
+  }
+
+  prepareNextTrack(track) {
+    originalWavSource.warm(track);
+    const source = track?.originalWaveformSrc;
+    if (!track?.originalStreamSrc || !globalThis.isSecureContext || !source || this.waveformCache.has(source)) return;
+    // The transition must not wait for the next song's waveform JSON either.
+    fetch(source).then(response => {
+      if (!response.ok) throw new Error("Next waveform unavailable");
+      return response.json();
+    }).then(decoded => {
+      if (Array.isArray(decoded.peaks) && decoded.peaks.length && Number.isFinite(decoded.duration))
+        this.waveformCache.set(source, decoded);
+    }).catch(() => {});
   }
 
   async selectTrack(index) {
@@ -322,6 +338,12 @@ export class AudioPlayer {
   }
 
   ensureAudioGraph() {
+    // Safari's explicit media-playback session keeps analysed music eligible
+    // for background playback, like the presentations' native audio elements.
+    try {
+      const session = globalThis.navigator?.audioSession;
+      if (session && session.type !== "playback") session.type = "playback";
+    } catch {}
     if (this.analyser) return;
     const AudioContextClass =
       globalThis.AudioContext || globalThis.webkitAudioContext;
