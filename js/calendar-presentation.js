@@ -203,7 +203,7 @@ export function installCalendarPresentation(desktop, manager) {
   };
   stabilize?.addEventListener("click", reset);
 
-  return { destroy() {
+  return { prepare, destroy() {
     clearSlides();
     frame()?.contentWindow?.latticeNet?.close(); frame()?.removeAttribute("src");
     preparedFrame?.removeEventListener("lattice-net-ready", markReady);

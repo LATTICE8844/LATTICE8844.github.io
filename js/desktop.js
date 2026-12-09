@@ -88,4 +88,9 @@ const immersionReady = import("./immersion.js")
     return null;
   });
 
+// Start standby downloads after normal desktop initialization preserves window stacking.
+immersionReady.then(() => {
+  for (const utility of [files, secondPresentation, calendarPresentation, layer004Presentation]) utility.prepare();
+});
+
 export { manager, immersion, immersionReady, systemAdmin, files, systemWhispers };

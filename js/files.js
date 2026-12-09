@@ -225,5 +225,5 @@ export function installFiles(desktop, manager) {
   for (const element of [admin, icon, desktop]) observer.observe(element);
   position();
 
-  return { icon, destroy() { clearSlides(); observer.disconnect(); frame()?.contentWindow?.latticeNet?.close(); frame()?.removeAttribute("src"); preparedFrame?.removeEventListener("lattice-net-ready", markReady); desktop.removeEventListener("click", launch); desktop.removeEventListener("windowopened", opened); desktop.removeEventListener("windowclosed", closed); stabilize?.removeEventListener("click", reset); icon.removeEventListener("click", open); icon.remove(); style.remove(); } };
+  return { icon, prepare, destroy() { clearSlides(); observer.disconnect(); frame()?.contentWindow?.latticeNet?.close(); frame()?.removeAttribute("src"); preparedFrame?.removeEventListener("lattice-net-ready", markReady); desktop.removeEventListener("click", launch); desktop.removeEventListener("windowopened", opened); desktop.removeEventListener("windowclosed", closed); stabilize?.removeEventListener("click", reset); icon.removeEventListener("click", open); icon.remove(); style.remove(); } };
 }
