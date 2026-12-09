@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createOriginalWavSource} from '../../js/original-wav-source.js';
+import {TRACKS} from '../../js/tracks.js';
 await import('../../original-wav-runtime.js');
 const {parseRange,validateTrack,rangePieces,audioResponse}=globalThis.LatticeOriginalWav;
 const bytes=Uint8Array.from({length:33},(_,i)=>i),track={bytes:33,sha256:'0'.repeat(64),chunks:[0,11,22].map((start,i)=>({file:`tracks/TEST/part-00${i}.bin`,start,size:11}))};
@@ -57,4 +58,26 @@ test('Chromium prepares range transport once and later track selection does not 
 });
 test('unsupported environments and empty bonus sources preserve the existing source',()=>{
  const source=createOriginalWavSource({isSecureContext:false});assert.equal(source({src:'song.m4a',originalSrc:'song.wav'}),'song.m4a');assert.equal(source({src:null}),null);
+ assert.equal(source({src:'song.m4a',originalSrc:'song.wav',originalStreamSrc:'/audio/song.wav'}),'song.m4a');
+});
+test('native published WAV selection is synchronous on first and arbitrary later tracks without whole-file caching',()=>{
+ const b=blobBrowser(),source=createOriginalWavSource(b.view);
+ for(const index of [0,1,3,6,1,0]){
+  const track={...b.tracks[index%3],originalStreamSrc:`/lattice-wav-streams/v1/TRACK_${index}.wav`};
+  assert.equal(source(track),track.originalStreamSrc);source.activate(track);source.warm(track);source.cancelWarm();
+ }
+ assert.equal(b.calls.length,0);assert.equal(b.urls.size,0);assert.equal(b.revoked.length,0);
+});
+test('native WAV selection does not require service workers, storage APIs, or a Blob URL',()=>{
+ const source=createOriginalWavSource({isSecureContext:true});
+ assert.equal(source({src:'song.m4a',originalStreamSrc:'/audio/song.wav'}),'/audio/song.wav');
+});
+test('all seven slots point to the matching native original without replacing compressed rollback sources or waveform data',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../../original-wavs.json',import.meta.url)));
+ assert.equal(TRACKS.length,7);
+ for(const track of TRACKS){
+  const name=track.originalSrc.split('/').pop().replace(/\.wav$/,'');
+  assert.ok(manifest.tracks[name]);assert.equal(track.originalStreamSrc,`/lattice-wav-streams/v1/${name}.wav`);
+  assert.ok(/\.(m4a|mp3)$/.test(track.src));assert.equal(track.originalWaveformSrc,`./assets/${name}.original-waveform.json`);
+ }
 });

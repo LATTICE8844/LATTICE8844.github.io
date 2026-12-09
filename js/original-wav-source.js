@@ -1,6 +1,6 @@
 // Transport only: the existing audio element, decoder, controls and analyser play
-// the original WAV. Chromium streams ranges; WebKit/other browsers use native
-// file Blobs because large synthetic media streams are not portable to WebKit.
+// the original WAV. Published complete WAVs use the browser's native HTTP ranges.
+// The earlier piece/file transports remain available for the protected baseline.
 export function createOriginalWavSource(view = globalThis) {
   let transport = null, config = null, active = null, requested = null, warming = null;
   const files = new Map(), loads = new Map();
@@ -76,6 +76,7 @@ export function createOriginalWavSource(view = globalThis) {
     return transport;
   };
   const source = track => {
+    if (track.originalStreamSrc && view.isSecureContext) return track.originalStreamSrc;
     if (!track.originalSrc || !canLoad()) return track.src;
     requested = key(track);
     if (warming !== requested) warming = null;
@@ -89,6 +90,7 @@ export function createOriginalWavSource(view = globalThis) {
   };
   source.activate = track => { active = key(track); requested = null; prune(); };
   source.warm = track => {
+    if (track?.originalStreamSrc) return;
     if (!track?.originalSrc || !canLoad() || streamReady) return;
     warming = key(track); prune();
     Promise.resolve(file(track)).catch(() => {});
