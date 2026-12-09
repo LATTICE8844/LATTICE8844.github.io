@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createOriginalWavSource} from '../../js/original-wav-source.js';
 import {TRACKS} from '../../js/tracks.js';
+import {AudioPlayer} from '../../js/player.js';
 await import('../../original-wav-runtime.js');
 const {parseRange,validateTrack,rangePieces,audioResponse}=globalThis.LatticeOriginalWav;
 const bytes=Uint8Array.from({length:33},(_,i)=>i),track={bytes:33,sha256:'0'.repeat(64),chunks:[0,11,22].map((start,i)=>({file:`tracks/TEST/part-00${i}.bin`,start,size:11}))};
@@ -60,13 +61,46 @@ test('unsupported environments and empty bonus sources preserve the existing sou
  const source=createOriginalWavSource({isSecureContext:false});assert.equal(source({src:'song.m4a',originalSrc:'song.wav'}),'song.m4a');assert.equal(source({src:null}),null);
  assert.equal(source({src:'song.m4a',originalSrc:'song.wav',originalStreamSrc:'/audio/song.wav'}),'song.m4a');
 });
-test('native published WAV selection is synchronous on first and arbitrary later tracks without whole-file caching',()=>{
+test('native published WAV selection is synchronous on first and arbitrary later tracks without awaiting whole-file caching',()=>{
  const b=blobBrowser(),source=createOriginalWavSource(b.view);
  for(const index of [0,1,3,6,1,0]){
   const track={...b.tracks[index%3],originalStreamSrc:`/lattice-wav-streams/v1/TRACK_${index}.wav`};
-  assert.equal(source(track),track.originalStreamSrc);source.activate(track);source.warm(track);source.cancelWarm();
+  assert.equal(source(track),track.originalStreamSrc);source.activate(track);source.cancelWarm();
  }
  assert.equal(b.calls.length,0);assert.equal(b.urls.size,0);assert.equal(b.revoked.length,0);
+});
+test('normal sequential playback prepares the complete exact next original before it is selected, with no network wait at transition',async()=>{
+ const b=blobBrowser(),source=createOriginalWavSource(b.view);
+ const [first,second]=b.tracks.map(track=>({...track,originalStreamSrc:'/native/'+track.originalSrc.split('/').pop()}));
+ assert.equal(source(first),first.originalStreamSrc);source.activate(first);
+ await source.warm(second);source.cancelWarm();
+ const requests=b.calls.length,url=source(second);
+ assert.ok(typeof url==='string'&&url.startsWith('blob:'));
+ assert.deepEqual(new Uint8Array(await b.urls.get(url).arrayBuffer()),b.original);
+ assert.equal(b.calls.length,requests);
+ source.activate(second);assert.ok(b.urls.has(url));
+});
+test('jumping to an unfinished prepared song cancels that background download and returns its native stream immediately',async()=>{
+ for(const lateCompletion of [false,true]){
+ const b=blobBrowser(),messages=[];
+ b.view.Worker=class{postMessage(data){messages.push(data);if(data.type==='cancel')queueMicrotask(()=>this.onmessage({data:lateCompletion?{id:data.id,file:new Blob([b.original])}:{id:data.id,error:'cancelled'}}))}terminate(){}};
+ const source=createOriginalWavSource(b.view),track={...b.tracks[1],originalStreamSrc:'/native/OTHER.wav'};
+ const preparing=source.warm(track);await new Promise(resolve=>setImmediate(resolve));
+ assert.ok(messages.some(message=>message.type==='load'));
+ assert.equal(source(track),track.originalStreamSrc);await preparing;
+ assert.ok(messages.some(message=>message.type==='cancel'));assert.equal(b.urls.size,0);
+ }
+});
+test('the next original waveform is prepared into the existing cache without rendering or changing active controls',async()=>{
+ const previousFetch=globalThis.fetch,secure=Object.getOwnPropertyDescriptor(globalThis,'isSecureContext'),decoded={peaks:[{min:-.1,max:.2}],duration:12};let requests=0;
+ try{
+  Object.defineProperty(globalThis,'isSecureContext',{configurable:true,value:true});
+  globalThis.fetch=async source=>{assert.equal(source,'next-wave.json');requests++;return Response.json(decoded)};
+  const player={waveformCache:new Map()},track={originalStreamSrc:'/native/next.wav',originalWaveformSrc:'next-wave.json'};
+  AudioPlayer.prototype.prepareNextTrack.call(player,track);await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(player.waveformCache.get('next-wave.json'),decoded);
+  AudioPlayer.prototype.prepareNextTrack.call(player,track);assert.equal(requests,1);
+ }finally{globalThis.fetch=previousFetch;if(secure)Object.defineProperty(globalThis,'isSecureContext',secure);else delete globalThis.isSecureContext;}
 });
 test('native WAV selection does not require service workers, storage APIs, or a Blob URL',()=>{
  const source=createOriginalWavSource({isSecureContext:true});
@@ -77,7 +111,31 @@ test('all seven slots point to the matching native original without replacing co
  assert.equal(TRACKS.length,7);
  for(const track of TRACKS){
   const name=track.originalSrc.split('/').pop().replace(/\.wav$/,'');
-  assert.ok(manifest.tracks[name]);assert.equal(track.originalStreamSrc,`/lattice-wav-streams/v1/${name}.wav`);
+  const group=['OUT_THE_BASEMENT','DRAG_ME','WOUNDED_HEALER'].includes(name)?'lattice-wav-streams':'lattice-wav-streams-b';
+  assert.ok(manifest.tracks[name]);assert.equal(track.originalStreamSrc,`/${group}/v1/${name}.wav`);
   assert.ok(/\.(m4a|mp3)$/.test(track.src));assert.equal(track.originalWaveformSrc,`./assets/${name}.original-waveform.json`);
  }
+});
+test('Safari music declares playback before creating the same live analyser graph, without adding a second player',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'navigator'),previous=globalThis.AudioContext,events=[];
+ let type='auto',contexts=0;
+ const session={get type(){return type},set type(value){type=value;events.push('session:'+value)}};
+ const audio={},analyser={connect(){}},media={connect(value){assert.equal(value,analyser)}};
+ globalThis.AudioContext=class {constructor(){contexts++;events.push('context');this.destination={}}createAnalyser(){return analyser}createMediaElementSource(value){assert.equal(value,audio);return media}};
+ try{
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{audioSession:session}});
+  const player={audio,waveform:{setAnalyser(value){assert.equal(value,analyser)}},analyser:null};
+  AudioPlayer.prototype.ensureAudioGraph.call(player);AudioPlayer.prototype.ensureAudioGraph.call(player);
+  assert.deepEqual(events,['session:playback','context']);assert.equal(contexts,1);assert.equal(player.audio,audio);assert.equal(player.audioSource,media);assert.equal(player.analyser,analyser);
+ }finally{globalThis.AudioContext=previous;if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator;}
+});
+test('unavailable or rejected Audio Session settings never prevent the existing live graph from playing',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'navigator'),previous=globalThis.AudioContext;
+ globalThis.AudioContext=class {constructor(){this.destination={}}createAnalyser(){return{connect(){}}}createMediaElementSource(){return{connect(){}}}};
+ try{
+  for(const navigator of [{},{audioSession:{get type(){return'auto'},set type(value){throw new Error('API unavailable')}}}]){
+   Object.defineProperty(globalThis,'navigator',{configurable:true,value:navigator});
+   const player={audio:{},waveform:{setAnalyser(){}},analyser:null};assert.doesNotThrow(()=>AudioPlayer.prototype.ensureAudioGraph.call(player));assert.ok(player.analyser);
+  }
+ }finally{globalThis.AudioContext=previous;if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator;}
 });

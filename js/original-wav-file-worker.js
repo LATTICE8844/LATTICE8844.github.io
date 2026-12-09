@@ -18,7 +18,7 @@ async function originalFile(name, track, base, signal) {
     writer.truncate(0);
     for (const part of track.chunks) {
       if (signal.aborted) throw new Error('Original audio request cancelled');
-      const response = await fetch(new URL(part.file, base), { signal, headers: { Range: `bytes=0-${part.size - 1}` } });
+      const response = await fetch(new URL(part.file, base), { signal, priority: 'low', headers: { Range: `bytes=0-${part.size - 1}` } });
       if (!response.ok || !response.body) throw new Error('Original audio file unavailable');
       const reader = response.body.getReader(); let count = 0;
       try {
