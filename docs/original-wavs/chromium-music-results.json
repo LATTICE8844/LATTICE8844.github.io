@@ -1,0 +1,132 @@
+{
+  "base": "http://127.0.0.1:4181",
+  "engine": "chromium",
+  "mobile": false,
+  "physicalSafari": false,
+  "checks": [
+    {
+      "track": 1,
+      "key": "TEAR_OUT_THE_LIGHT",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 2,
+      "key": "OUT_THE_BASEMENT",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 3,
+      "key": "DRAG_ME",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 4,
+      "key": "JUMP_IN",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 5,
+      "key": "TIGHT_WITH_THE_KNOTS",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 6,
+      "key": "WOUNDED_HEALER",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 7,
+      "key": "ARE_YOU_THERE",
+      "originalSource": true,
+      "nativeUnmutedPlayback": true,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "nativeSevenTrackSequence": true,
+      "stopsAfterTrack7": true,
+      "Track1Waits": true
+    },
+    {
+      "RUNClosesWithoutRestart": true
+    },
+    {
+      "PLAYRestartsOriginalTrack1": true,
+      "fiveBonusSlotsSafe": true
+    }
+  ],
+  "errors": [],
+  "sourceTimes": [
+    {
+      "track": 1,
+      "seconds": 0.36,
+      "srcKind": "stream"
+    },
+    {
+      "track": 2,
+      "seconds": 0.218,
+      "srcKind": "stream"
+    },
+    {
+      "track": 3,
+      "seconds": 0.71,
+      "srcKind": "stream"
+    },
+    {
+      "track": 4,
+      "seconds": 0.357,
+      "srcKind": "stream"
+    },
+    {
+      "track": 5,
+      "seconds": 0.886,
+      "srcKind": "stream"
+    },
+    {
+      "track": 6,
+      "seconds": 0.677,
+      "srcKind": "stream"
+    },
+    {
+      "track": 7,
+      "seconds": 1.201,
+      "srcKind": "stream"
+    }
+  ],
+  "allIconsReadyBeforeMusicSeconds": 1.413,
+  "allSongsCompleted": true,
+  "allIconsReadyAfterMusicSeconds": 0.458,
+  "passed": true
+}

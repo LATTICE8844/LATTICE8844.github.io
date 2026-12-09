@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "assetBase": "/lattice-original-audio/v1/",
+  "tracks": {
+    "TEAR_OUT_THE_LIGHT": {
+      "bytes": 94560816,
+      "sha256": "4be0768452d220724444bb854a2c3fec948a66fa1d6d687051cbbc6f2e301b48",
+      "chunks": [
+        {
+          "file": "tracks/TEAR_OUT_THE_LIGHT/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "d6cf94e2fbfde924ac4e1e08c3f00d17fbeb87be9ddfc1c93bc6ec860aed2811"
+        },
+        {
+          "file": "tracks/TEAR_OUT_THE_LIGHT/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "8c901bab1371b5a20db03e6cfbcd42a95c082fbae9698e4bba4e02c9fa9d75bd"
+        },
+        {
+          "file": "tracks/TEAR_OUT_THE_LIGHT/part-002.bin",
+          "start": 67108864,
+          "size": 27451952,
+          "sha256": "29b5bc76631c7244752f3d9015dea753d795a5735fa7172f6465e342bea9acab"
+        }
+      ]
+    },
+    "OUT_THE_BASEMENT": {
+      "bytes": 154152816,
+      "sha256": "7d8068bddf7d01182e168a8e28dba237b1741bba1a42a5b0fd67e5fdcc5afa51",
+      "chunks": [
+        {
+          "file": "tracks/OUT_THE_BASEMENT/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "e0b624dbe2d33f32aeabcbcbe0f2475e9692914867c4a489c16609a84d0451f4"
+        },
+        {
+          "file": "tracks/OUT_THE_BASEMENT/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "133d97eb96e97bf2365a2671a4e2838995bf3221ee9f7db6dec0cf1de9062b53"
+        },
+        {
+          "file": "tracks/OUT_THE_BASEMENT/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "499bf2914d6f3fd4e2ebe2cb9d41f363cf3677b584803c496a7ce4dea9c20099"
+        },
+        {
+          "file": "tracks/OUT_THE_BASEMENT/part-003.bin",
+          "start": 100663296,
+          "size": 33554432,
+          "sha256": "a81f3f364552ab5005e7f284db5825ec9669a28a6ac852d2e25b5d78f14f67f5"
+        },
+        {
+          "file": "tracks/OUT_THE_BASEMENT/part-004.bin",
+          "start": 134217728,
+          "size": 19935088,
+          "sha256": "ff0c2cab43caaddfcc9b1e9c422e74a39b163c79108edf8e3dab646544a3f7aa"
+        }
+      ]
+    },
+    "DRAG_ME": {
+      "bytes": 138240816,
+      "sha256": "7a22238dcb24139e190ed1063fe03b1160d6f97eab4f78e13a873928ce84c877",
+      "chunks": [
+        {
+          "file": "tracks/DRAG_ME/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "2367b66e9b9cbe71f55367a3e9294b40f31acf1a12c5a3713edb325f6978f991"
+        },
+        {
+          "file": "tracks/DRAG_ME/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "d12a02808d3b57df977150f42ce2de9800be02bbd9eca37d5bb33b5a4dd0a2aa"
+        },
+        {
+          "file": "tracks/DRAG_ME/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "e725a3b8f51dd3dc2979ecd0804ce51a1205ac68e596bc01b7cedeb0e1a4d422"
+        },
+        {
+          "file": "tracks/DRAG_ME/part-003.bin",
+          "start": 100663296,
+          "size": 33554432,
+          "sha256": "37a59c34bcd419a723f391434fe8474dc2d44533c5b8903399738dfb943eb018"
+        },
+        {
+          "file": "tracks/DRAG_ME/part-004.bin",
+          "start": 134217728,
+          "size": 4023088,
+          "sha256": "5c87fff2cd146c6f09c060ee2446efc363b3af5c2f08505506c915d53da9dbd5"
+        }
+      ]
+    },
+    "JUMP_IN": {
+      "bytes": 129357144,
+      "sha256": "cb8482e6354c26285572a3488b5081b7f555207dbffa098727b91c77aca77b95",
+      "chunks": [
+        {
+          "file": "tracks/JUMP_IN/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "1c8921cad801a705b990302c737036f65d256e96d59e0059d7ea06cb70c4dfd8"
+        },
+        {
+          "file": "tracks/JUMP_IN/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "25040292556b0eff708fb90b21abbdee189a8dd6c71d272b17c2636df847e91f"
+        },
+        {
+          "file": "tracks/JUMP_IN/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "fb0f6b7181bace10defc08e4ddf6a2684dc467781bc2580e8cc562d7b7b1aca8"
+        },
+        {
+          "file": "tracks/JUMP_IN/part-003.bin",
+          "start": 100663296,
+          "size": 28693848,
+          "sha256": "c2eb56fba829b925c24d7eaba2658b7628b163f70a26f1c09e93d4dce13fdbe8"
+        }
+      ]
+    },
+    "TIGHT_WITH_THE_KNOTS": {
+      "bytes": 118146552,
+      "sha256": "f538b2c379e04fd825fca4525c67222f13d227bf0d8884d4b744b11c08b5f152",
+      "chunks": [
+        {
+          "file": "tracks/TIGHT_WITH_THE_KNOTS/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "52ce38f674294ac39307ad09e260e22c3aaef069ca83d4a4743747e87018dad9"
+        },
+        {
+          "file": "tracks/TIGHT_WITH_THE_KNOTS/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "a41d93c67dc2db0bc8b8318b630c630cc735370c24a33ee5f1065094aa362e98"
+        },
+        {
+          "file": "tracks/TIGHT_WITH_THE_KNOTS/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "4f76459426c61f71463eb4fea1e94c88ccd22053095f1c10ff96ae3e04cc3cd0"
+        },
+        {
+          "file": "tracks/TIGHT_WITH_THE_KNOTS/part-003.bin",
+          "start": 100663296,
+          "size": 17483256,
+          "sha256": "06486ffcf5a4013e37ad416f97fcde4e2dec36bb7115a54f9b8ef71dc0e6e456"
+        }
+      ]
+    },
+    "WOUNDED_HEALER": {
+      "bytes": 132336816,
+      "sha256": "f1abb9b2af4cb2866c0aa452cc326785febbd7d5e77bf9528c9140a5f617b324",
+      "chunks": [
+        {
+          "file": "tracks/WOUNDED_HEALER/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "90d515149fffab54707de687d231ebce06dbea79bdc97e621db15c8f480aed0c"
+        },
+        {
+          "file": "tracks/WOUNDED_HEALER/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "819c4cce1b98122336ce3702b0f636bd30233de1580efbab3785b0c05ab2cc96"
+        },
+        {
+          "file": "tracks/WOUNDED_HEALER/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "58f8ceebeaac3eb01efeebdf8eb10a2a019eaa62cc9e6e2c2a1cae44132e4618"
+        },
+        {
+          "file": "tracks/WOUNDED_HEALER/part-003.bin",
+          "start": 100663296,
+          "size": 31673520,
+          "sha256": "ac1220e4feb4dea73bbf6e9b1f85ffe4604e17ac6f8757733a6c5f6dcc89b55d"
+        }
+      ]
+    },
+    "ARE_YOU_THERE": {
+      "bytes": 121319912,
+      "sha256": "a7bacbeda2c89c275eea41c788c32edc0a6320ac1cab59357415f19e02184864",
+      "chunks": [
+        {
+          "file": "tracks/ARE_YOU_THERE/part-000.bin",
+          "start": 0,
+          "size": 33554432,
+          "sha256": "3f6a924b28b1812991007af0b823889670ba71e2e7388be599874acbe8e713de"
+        },
+        {
+          "file": "tracks/ARE_YOU_THERE/part-001.bin",
+          "start": 33554432,
+          "size": 33554432,
+          "sha256": "68ed7044043cbc0bbfc351aacc28214a90a6affa5f0a913fd84b3f0f402a0198"
+        },
+        {
+          "file": "tracks/ARE_YOU_THERE/part-002.bin",
+          "start": 67108864,
+          "size": 33554432,
+          "sha256": "4feeac7092ad9163c1f264cfe3efb31677e412b040d22acca4f5c0f487e33012"
+        },
+        {
+          "file": "tracks/ARE_YOU_THERE/part-003.bin",
+          "start": 100663296,
+          "size": 20656616,
+          "sha256": "dcf51acfad87d7a065004d40d559b55e14341cc5fcccd458c38aaf74afc078ed"
+        }
+      ]
+    }
+  }
+}

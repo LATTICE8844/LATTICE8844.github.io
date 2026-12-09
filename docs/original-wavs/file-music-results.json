@@ -1,0 +1,151 @@
+{
+  "base": "http://127.0.0.1:4181",
+  "engine": "chromium-file",
+  "mobile": true,
+  "physicalSafari": false,
+  "checks": [
+    {
+      "track": 1,
+      "key": "TEAR_OUT_THE_LIGHT",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 2,
+      "key": "OUT_THE_BASEMENT",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 3,
+      "key": "DRAG_ME",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 4,
+      "key": "JUMP_IN",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 5,
+      "key": "TIGHT_WITH_THE_KNOTS",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 6,
+      "key": "WOUNDED_HEALER",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "track": 7,
+      "key": "ARE_YOU_THERE",
+      "originalSource": true,
+      "nativePlayback": true,
+      "mediaElementMuted": false,
+      "seek": true,
+      "liveWaveformMoves": true,
+      "pauseFreezes": true,
+      "stopClears": true
+    },
+    {
+      "nativeSevenTrackSequence": true,
+      "stopsAfterTrack7": true,
+      "Track1Waits": true
+    },
+    {
+      "RUNClosesWithoutRestart": true
+    }
+  ],
+  "errors": [],
+  "sourceTimes": [
+    {
+      "track": 1,
+      "seconds": 4.381,
+      "srcKind": "blob"
+    },
+    {
+      "track": 2,
+      "seconds": 8.485,
+      "srcKind": "blob"
+    },
+    {
+      "track": 3,
+      "seconds": 5.513,
+      "srcKind": "blob"
+    },
+    {
+      "track": 4,
+      "seconds": 8.763,
+      "srcKind": "blob"
+    },
+    {
+      "track": 5,
+      "seconds": 5.716,
+      "srcKind": "blob"
+    },
+    {
+      "track": 6,
+      "seconds": 6.459,
+      "srcKind": "blob"
+    },
+    {
+      "track": 7,
+      "seconds": 8.761,
+      "srcKind": "blob"
+    }
+  ],
+  "allIconsReadyBeforeMusicSeconds": 0.903,
+  "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/workspace/lossless-audio-evidence/music-browser.py\", line 45, in <module>\n    press(player.locator('[data-bonus-tracks] .track-selector').first);assert page.evaluate(state)['number']=='01';assert not page.evaluate(state)['paused'];r['checks'].append({'PLAYRestartsOriginalTrack1':True,'fiveBonusSlotsSafe':True});page.screenshot(path=str(OUT/'player.png'))\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/lossless-audio-evidence/music-browser.py\", line 17, in press\n    if mobile:loc.tap()\n              ^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20248, in tap\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 676, in tap\n    return await self._frame.tap(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 625, in tap\n    await self._channel.send(\"tap\", self._timeout, locals_to_params(locals()))\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-app=player]\").locator(\"[data-bonus-tracks] .track-selector\").first\n    - locator resolved to <button data-track=\"7\" aria-pressed=\"false\" aria-disabled=\"true\" class=\"track-selector\" title=\"Track 8 \u2014 not yet available\" aria-label=\"Select track 8, not yet available\">08</button>\n  - attempting tap action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying tap action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying tap action\n      - waiting 100ms\n    56 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying tap action\n       - waiting 500ms\n\n",
+  "state": {
+    "src": "blob:http://127.0.0.1:4181/ecf177e8-35a3-4f5b-be2f-97b9a629a25c",
+    "time": 30.322667,
+    "duration": 246.25,
+    "paused": false,
+    "muted": false,
+    "volume": 1,
+    "number": "01",
+    "status": "live waveform \u00b7 original WAV",
+    "error": null
+  },
+  "pixels": {
+    "hash": -800033147,
+    "off": 672
+  }
+}

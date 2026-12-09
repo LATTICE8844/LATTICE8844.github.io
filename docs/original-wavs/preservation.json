@@ -1,0 +1,10 @@
+{
+  "baseline": "ea69d8b3af0db5e5bd3d6935f78c4d5e3720e446",
+  "existingFilesChecked": 181,
+  "onlyChangedExistingFiles": [
+    "js/player.js",
+    "js/tracks.js"
+  ],
+  "allFivePresentationsByteIdentical": true,
+  "oldMP3M4AAndTheirWaveformDataUnchanged": true
+}

@@ -1,0 +1,146 @@
+{
+  "assetId": 855103227,
+  "zipBytes": 821784432,
+  "rangeBytesRead": 1836473,
+  "files": [
+    {
+      "name": "songswavform/ARE_YOU_THERE.wav",
+      "bytes": 121319912,
+      "compressedBytes": 112266987,
+      "crc32": "ed759c74",
+      "riff": "52494646e0313b0757415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 44100,
+        "bytesPerSecond": 352800,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020044ac00002062050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 121319096,
+      "duration": 343.8749886621315
+    },
+    {
+      "name": "songswavform/DRAG_ME.wav",
+      "bytes": 138240816,
+      "compressedBytes": 127895949,
+      "crc32": "2d30667f",
+      "riff": "5249464628633d0857415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 48000,
+        "bytesPerSecond": 384000,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020080bb000000dc050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 138240000,
+      "duration": 360.0
+    },
+    {
+      "name": "songswavform/JUMP_IN.wav",
+      "bytes": 129357144,
+      "compressedBytes": 119731965,
+      "crc32": "f47eb400",
+      "riff": "5249464650d5b50757415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 44100,
+        "bytesPerSecond": 352800,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020044ac00002062050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 129356328,
+      "duration": 366.6562585034014
+    },
+    {
+      "name": "songswavform/New Text Document.txt",
+      "bytes": 0,
+      "compressedBytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "songswavform/OUT_THE_BASEMENT.wav",
+      "bytes": 154152816,
+      "compressedBytes": 142841683,
+      "crc32": "d554b22a",
+      "riff": "52494646682f300957415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 48000,
+        "bytesPerSecond": 384000,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020080bb000000dc050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 154152000,
+      "duration": 401.4375
+    },
+    {
+      "name": "songswavform/TEAR_OUT_THE_LIGHT.wav",
+      "bytes": 94560816,
+      "compressedBytes": 87435135,
+      "crc32": "cf6c904f",
+      "riff": "5249464628e2a20557415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 48000,
+        "bytesPerSecond": 384000,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020080bb000000dc050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 94560000,
+      "duration": 246.25
+    },
+    {
+      "name": "songswavform/TIGHT_WITH_THE_KNOTS.wav",
+      "bytes": 118146552,
+      "compressedBytes": 109081937,
+      "crc32": "fbbccbb2",
+      "riff": "52494646f0c50a0757415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 44100,
+        "bytesPerSecond": 352800,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020044ac00002062050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 118145736,
+      "duration": 334.88020408163266
+    },
+    {
+      "name": "songswavform/WOUNDED_HEALER.wav",
+      "bytes": 132336816,
+      "compressedBytes": 122529224,
+      "crc32": "03678a4a",
+      "riff": "52494646a84ce30757415645",
+      "format": {
+        "tag": 3,
+        "channels": 2,
+        "sampleRate": 48000,
+        "bytesPerSecond": 384000,
+        "blockAlign": 8,
+        "bitsPerSample": 32,
+        "fmtHex": "0300020080bb000000dc050008002000"
+      },
+      "dataOffset": 816,
+      "dataBytes": 132336000,
+      "duration": 344.625
+    }
+  ]
+}

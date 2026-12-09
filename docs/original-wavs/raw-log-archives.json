@@ -1,0 +1,12 @@
+[
+  {
+    "file": "baseline-desktop-tests-raw.txt",
+    "archive": "baseline-desktop-tests-raw.txt.gz",
+    "uncompressedSha256": "ebdf88a6d88a1fcb0757e1eaa3d2f9cf3e26916acfe3525fe2cd954ea6dd5e0f"
+  },
+  {
+    "file": "regression-tests-raw.txt",
+    "archive": "regression-tests-raw.txt.gz",
+    "uncompressedSha256": "82c2e42e45066e123935e2f7e95930ce635532896d5ad7ca56fe729e328ba87a"
+  }
+]

@@ -1,3 +1,4 @@
+import { originalWavSource } from "./original-wav-source.js";
 import { TRACKS, BONUS_TRACKS } from "./tracks.js";
 import { Waveform, decodeWaveform } from "./waveform.js";
 import { clamp } from "./layout.js";
@@ -25,6 +26,7 @@ export class AudioPlayer {
     this.tracks = TRACKS.map((track) => ({ ...track }));
     this.index = 0;
     this.requestId = 0;
+    this.autoAdvanceToken = 0;
     this.waveformCache = new Map();
     this.duration = 0;
     this.animation = null;
@@ -100,6 +102,7 @@ export class AudioPlayer {
     });
     this.audio.addEventListener("play", () => {
       this.setState("playing");
+      originalWavSource.warm(this.tracks[(this.index + 1) % TRACKS.length]);
       this.tick();
     });
     this.audio.addEventListener("pause", () => {
@@ -107,17 +110,18 @@ export class AudioPlayer {
       cancelAnimationFrame(this.animation);
       this.updateTime();
     });
-    this.audio.addEventListener("ended", () => {
+    this.audio.addEventListener("ended", async () => {
       this.setState("stopped");
       cancelAnimationFrame(this.animation);
       this.updateTime();
-      if (this.index === TRACKS.length - 1) {
-        this.selectTrack(0);
-        this.showPlaylistWarning();
-        return;
-      }
-      this.stepTrack(1);
-      this.play();
+      const intent = this.autoAdvanceToken;
+      const final = this.index === TRACKS.length - 1;
+      const selection = final ? this.selectTrack(0) : this.stepTrack(1);
+      const request = this.requestId;
+      await selection;
+      if (intent !== this.autoAdvanceToken || request !== this.requestId) return;
+      if (final) this.showPlaylistWarning();
+      else this.play();
     });
     this.audio.addEventListener("timeupdate", () => this.updateTime());
     this.audio.addEventListener("seeked", () => this.updateTime());
@@ -132,6 +136,7 @@ export class AudioPlayer {
       }
     });
     window.addEventListener("pagehide", () => {
+      this.autoAdvanceToken++; originalWavSource.cancelWarm();
       this.warning?.close();
       this.audio.pause();
       if (this.audioContext?.state === "running") this.audioContext.suspend();
@@ -148,8 +153,6 @@ export class AudioPlayer {
     this.duration = 0;
     const track = this.tracks[index];
     this.setState("stopped");
-    this.audio.removeAttribute("src");
-    this.audio.load();
     this.waveform.setAudio([], 0);
     this.seekInput.value = "0";
     this.seekInput.disabled = true;
@@ -188,16 +191,30 @@ export class AudioPlayer {
       this.text("[data-message]", `Track ${track.id} has not been added yet.`);
       return;
     }
-    this.audio.src = track.src;
+    let source = originalWavSource(track);
+    if (source && typeof source.then === "function") {
+      this.setPlaybackEnabled(false);
+      this.text("[data-message]", "loading original audio…");
+      source = await source;
+      if (request !== this.requestId) return;
+      this.setPlaybackEnabled(true);
+    }
+    if (source !== track.src) this.audio.crossOrigin = "anonymous";
+    else this.audio.removeAttribute("crossorigin");
+    this.audio.removeAttribute("src");
     this.audio.load();
+    this.audio.src = source;
+    this.audio.load();
+    originalWavSource.activate(track);
     this.text("[data-message]", "reading audio file…");
     try {
-      let decoded = this.waveformCache.get(track.src);
+      const waveformSrc = source !== track.src ? track.originalWaveformSrc : track.waveformSrc;
+      let decoded = this.waveformCache.get(waveformSrc || source);
       if (!decoded) {
-        const response = await fetch(track.waveformSrc || track.src);
+        const response = await fetch(waveformSrc || source);
         if (!response.ok)
           throw new Error("The audio file could not be loaded.");
-        decoded = track.waveformSrc
+        decoded = waveformSrc
           ? await response.json()
           : await decodeWaveform(await response.arrayBuffer());
         if (
@@ -206,7 +223,7 @@ export class AudioPlayer {
           !Number.isFinite(decoded.duration)
         )
           throw new Error("The waveform data could not be read.");
-        this.waveformCache.set(track.src, decoded);
+        this.waveformCache.set(waveformSrc || source, decoded);
       }
       if (request !== this.requestId) return;
       this.duration = decoded.duration;
@@ -222,7 +239,9 @@ export class AudioPlayer {
         "[data-message]",
         track.test
           ? "test signal · live waveform"
-          : "live waveform · audio signal",
+          : source !== track.src
+            ? "live waveform · original WAV"
+            : "live waveform · audio signal",
       );
       this.updateTime();
     } catch (error) {
@@ -321,10 +340,12 @@ export class AudioPlayer {
     this.waveform.setAnalyser(analyser);
   }
   pause() {
+    this.autoAdvanceToken++; originalWavSource.cancelWarm();
     this.warning?.close();
     this.audio.pause();
   }
   stop() {
+    this.autoAdvanceToken++; originalWavSource.cancelWarm();
     this.warning?.close();
     this.audio.pause();
     if (this.audio.src) this.audio.currentTime = 0;
