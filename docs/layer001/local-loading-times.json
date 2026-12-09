@@ -1,0 +1,71 @@
+{
+  "url": "http://127.0.0.1:4179",
+  "real_network": true,
+  "files": [
+    {
+      "url": "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/Layer_001_The_Law_of_the_House.m4a",
+      "type": "media",
+      "at": 21105.159914218
+    },
+    {
+      "url": "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/Layer_001_The_Law_of_the_House.m4a",
+      "type": "media",
+      "at": 21105.176814745
+    },
+    {
+      "url": "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/Layer_001_The_Law_of_the_House.m4a",
+      "type": "media",
+      "at": 21105.394744466
+    },
+    {
+      "url": "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/Layer_001_The_Law_of_the_House.m4a",
+      "type": "media",
+      "at": 21112.186862399
+    }
+  ],
+  "javascript_errors": [],
+  "slide_requests": [
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-01.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-02.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-03.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-04.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-05.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-06.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-07.png",
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/slide-08.png"
+  ],
+  "transcript_requests": [
+    "http://127.0.0.1:4179/prototype/lattice-net-layer001/transcript.json"
+  ],
+  "homepage_to_all_icons_prepared_seconds": 0.899,
+  "recording_requests_before_selection": 0,
+  "slide_requests_before_selection": 0,
+  "transcript_requests_before_selection": 0,
+  "silent_before_selection": true,
+  "files_open_to_icons_clickable_seconds": 0.105,
+  "selection_to_window_visible_seconds": 0.384,
+  "selection_to_heart_ready_seconds": 6.16,
+  "heart_release_to_playback_advancing_seconds": 0.305,
+  "audio": {
+    "time": 0.228519,
+    "muted": false,
+    "src": "http://127.0.0.1:4179/prototype/lattice-net-layer001/media/Layer_001_The_Law_of_the_House.m4a",
+    "playRequests": [
+      {
+        "requested": 7085.199999999255,
+        "activated": true,
+        "resolved": 7102.699999999255
+      }
+    ]
+  },
+  "only_selected_recording_requested": true,
+  "only_selected_slides_requested": true,
+  "only_selected_transcript_requested": true,
+  "seek_to_near_end": {
+    "seconds": 1.269,
+    "target": 2088.5,
+    "unbuffered_before_seek": true,
+    "advanced_after_seek": true
+  },
+  "passed": true
+}

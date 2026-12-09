@@ -1,0 +1,11 @@
+{
+  "baseline": "3d8a69e9a0ca275a837fa27e9abf9d5d5d2400ac",
+  "baselineFilesChecked": 145,
+  "onlyChangedExistingFiles": [
+    "js/desktop.js",
+    "js/layout.js"
+  ],
+  "allFourPreviousPresentationsByteIdentical": true,
+  "originalTranscriptTurnsPreserved": 265,
+  "audioRecoveredPassages": 2
+}

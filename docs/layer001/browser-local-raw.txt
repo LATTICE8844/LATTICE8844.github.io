@@ -1,0 +1,36 @@
+PASS desktop initial FX active
+PASS lattice-net desktop first-drag native audio, transcript and GIF
+PASS lattice-net desktop native seeking, slide image, close and recall
+PASS lattice-net desktop Reset and close cleanup
+PASS lattice-net-noah desktop first-drag native audio, transcript and GIF
+PASS lattice-net-noah desktop native seeking, slide image, close and recall
+PASS lattice-net-noah desktop Reset and close cleanup
+PASS lattice-net-calendar desktop first-drag native audio, transcript and GIF
+PASS lattice-net-calendar desktop native seeking, slide image, close and recall
+PASS lattice-net-calendar desktop Reset and close cleanup
+PASS lattice-net-layer004 desktop first-drag native audio, transcript and GIF
+PASS lattice-net-layer004 desktop native seeking, slide image, close and recall
+PASS lattice-net-layer004 desktop Reset and close cleanup
+PASS lattice-net-layer001 desktop first-drag native audio, transcript and GIF
+PASS lattice-net-layer001 desktop native seeking, slide image, close and recall
+PASS lattice-net-layer001 desktop Reset and close cleanup
+PASS All seven homepage tracks have native unmuted advancing playback
+PASS Existing FX toggle turns off and on
+PASS phone initial FX active
+PASS lattice-net phone first-drag native audio, transcript and GIF
+PASS lattice-net phone native seeking, slide image, close and recall
+PASS lattice-net phone Reset and close cleanup
+PASS lattice-net-noah phone first-drag native audio, transcript and GIF
+PASS lattice-net-noah phone native seeking, slide image, close and recall
+PASS lattice-net-noah phone Reset and close cleanup
+PASS lattice-net-calendar phone first-drag native audio, transcript and GIF
+PASS lattice-net-calendar phone native seeking, slide image, close and recall
+PASS lattice-net-calendar phone Reset and close cleanup
+PASS lattice-net-layer004 phone first-drag native audio, transcript and GIF
+PASS lattice-net-layer004 phone native seeking, slide image, close and recall
+PASS lattice-net-layer004 phone Reset and close cleanup
+PASS lattice-net-layer001 phone first-drag native audio, transcript and GIF
+PASS lattice-net-layer001 phone native seeking, slide image, close and recall
+PASS lattice-net-layer001 phone Reset and close cleanup
+PASS Original opening artwork, timed entrance and desktop navigation
+PASS No JavaScript page errors

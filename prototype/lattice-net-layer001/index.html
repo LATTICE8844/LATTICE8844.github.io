@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-connection-gate><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LATTICE NET — isolated prototype</title><link rel="stylesheet" href="../../dist/styles.css"><link rel="stylesheet" href="./style.css"></head>
+<body class="net-page">
+<main class="app-window net-shell" aria-label="LATTICE NET terminal">
+ <header class="window-titlebar"><span aria-hidden="true">&gt;_</span><h1 class="window-title">latticeOS // LATTICE NET</h1><span class="window-title-rule"></span><div class="window-actions"><button class="window-action" data-minimize aria-label="Minimize">−</button><button class="window-action" data-expand aria-label="Expand window">□</button><button class="window-action" data-close aria-label="Close">×</button></div></header>
+ <section class="net-peers" aria-label="Connected peers">
+  <figure><div class="net-portrait net-missing" data-portrait><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="57" rx="30" ry="38"/><path d="M50 152Q65 105 120 105Q175 105 190 152"/></svg><span>FACE NOT FOUND</span></div><figcaption>CREATURE // CONNECTED</figcaption></figure>
+  <figure><div class="net-portrait net-missing"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="57" rx="30" ry="38"/><path d="M50 152Q65 105 120 105Q175 105 190 152"/></svg><span>FACE NOT FOUND</span></div><figcaption>LATTICE GIRL // CONNECTED</figcaption></figure>
+ </section>
+ <section class="net-log" aria-label="Terminal transcript" tabindex="0"></section>
+ <footer class="net-footer"><span data-status>VISUAL RECOVERY FAILED</span><span data-sync>AUDIO LINK STANDBY</span></footer>
+</main>
+<button class="net-reopen" hidden>Reopen LATTICE NET</button>
+<details class="net-controls" open><summary>Prototype playback controls</summary><div><button data-toggle disabled>Play</button><button data-reset>Reset encounter</button><label>Seek <input data-seek type="range" min="0" max="2148.5" step="0.01" value="0" disabled></label><output data-time>00:00.000</output><button data-continue hidden>Activate audio</button></div><small data-notice>Loading supplied transcript…</small></details>
+<audio preload="none" src="./media/Layer_001_The_Law_of_the_House.m4a"></audio>
+<script type="module" src="./connection.js"></script></body></html>

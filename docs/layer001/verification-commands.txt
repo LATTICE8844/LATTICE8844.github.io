@@ -1,0 +1,19 @@
+GitHub deployment root has no package.json; npm run lint / npm run test:media are unavailable. No project configuration changed. Existing archive has npm run check only.
+External harness: GIT_DIR=/workspace/sites/latticeos/.git GIT_WORK_TREE=/workspace/layer001-evidence/harness node --test tests/{files,second-presentation,noah-mobile-slides,calendar-presentation,layer004-presentation,net-connection,net-slides,layer001-presentation}.test.mjs
+$ git diff --name-only main
+js/desktop.js
+js/layout.js
+exit: 0
+$ git diff --check
+exit: 0
+$ git diff --stat main
+ js/desktop.js | 4 +++-
+ js/layout.js  | 6 ++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+exit: 0
+$ node --check js/layer001-presentation.js
+exit: 0
+$ node --check js/layer001-slides.js
+exit: 0
+$ node --check js/layer001-slide-art.js
+exit: 0

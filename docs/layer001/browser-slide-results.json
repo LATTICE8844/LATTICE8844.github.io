@@ -1,0 +1,440 @@
+{
+  "checks": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 1,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 1028,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 2,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 0,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 3,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 1028,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 4,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 0,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 5,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 1028,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 6,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 0,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 7,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 1028,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "slide": 8,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": false,
+      "bounds": {
+        "x": 0,
+        "y": 34,
+        "width": 412,
+        "height": 229.953125
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "recoveredPassage": 1110,
+      "nativeMediaAdvancing": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "recoveredPassage": 2082,
+      "nativeMediaAdvancing": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 1,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 152,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 2,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 3,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 152,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 4,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 5,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 152,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 6,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 7,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 152,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "slide": 8,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 238,
+        "height": 165
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "recoveredPassage": 1110,
+      "nativeMediaAdvancing": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "recoveredPassage": 2082,
+      "nativeMediaAdvancing": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 1,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 432,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 2,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 3,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 432,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 4,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 5,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 432,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 6,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 7,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 432,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "slide": 8,
+      "naturalTrigger": true,
+      "minimizeCloseRecall": true,
+      "phoneFrame": true,
+      "bounds": {
+        "x": 0,
+        "y": 31,
+        "width": 412,
+        "height": 262
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "recoveredPassage": 1110,
+      "nativeMediaAdvancing": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "recoveredPassage": 2082,
+      "nativeMediaAdvancing": true
+    }
+  ],
+  "errors": [],
+  "physicalSafariTested": false,
+  "actualAutoCloseObservedSeconds": 89.98,
+  "passed": true
+}

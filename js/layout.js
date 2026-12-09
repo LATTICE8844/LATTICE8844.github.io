@@ -60,6 +60,12 @@ export function initialLayout(width, height) {
     const number = String(index + 1).padStart(2, "0");
     utilities[`layer004-slide-${number}`] = { ...utilities[`lattice-slide-${number}`] };
   }
+  // Independent Layer 001; preserve existing presentation and slide geometry.
+  utilities["lattice-net-layer001"] = { ...utilities["lattice-net"] };
+  for (let index = 0; index < 8; index++) {
+    const number = String(index + 1).padStart(2, "0");
+    utilities[`layer001-slide-${number}`] = { ...utilities[`lattice-slide-${number}`] };
+  }
   if (width < 650) {
     const base = {
       x: 4,
