@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>LatticeOS — Find ME</title>
+    <link rel="preload" href="./assets/water-a.png" as="image">
+    <link rel="preload" href="./assets/water-b.png" as="image">
+    <link rel="stylesheet" href="./opening.css">
+    <script type="module" src="./opening.js"></script>
+  </head>
+  <body class="opening-page">
+    <main class="opening-viewport" aria-label="LatticeOS opening">
+      <div class="opening-stage" data-frame="0" data-phase="loading">
+        <img class="opening-art-frame opening-art-frame-a" src="./assets/water-a.png" width="1448" height="1086" alt="Pixel-art figure in water, framed by ornamental borders and a dialogue box" fetchpriority="high">
+        <img class="opening-art-frame opening-art-frame-b" src="./assets/water-b.png" width="1448" height="1086" alt="" aria-hidden="true">
+        <p class="opening-dialogue" aria-hidden="true"></p>
+        <p class="opening-announcement" aria-live="polite" aria-atomic="true"></p>
+        <a class="opening-entrance" href="/home.html" hidden aria-label="COME FIND ME latticeOS — enter the archive"><svg class="opening-entrance-folder" viewBox="0 0 160 112" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="#000" stroke="#fff" stroke-width="6" d="M20 34V24H26V18H62V24H70V34H134V40H140V94H134V100H26V94H20Z"/>
+          <path fill="none" stroke="#fff" stroke-width="4" d="M22 40H138M28 28H58M30 90H130"/>
+        </svg><span class="opening-entrance-label"><span>COME FIND ME</span><span>latticeOS</span></span></a>
+      </div>
+      <p class="opening-load-status" role="status" hidden></p>
+    </main>
+  </body>
+</html>

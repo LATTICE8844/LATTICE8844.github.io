@@ -1,0 +1,41 @@
+.old-ways-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 1em;
+  padding: 1em;
+  font-size: 1rem;
+  line-height: 1.3;
+  background: var(--panel);
+  color: var(--ink);
+}
+.old-ways-log { display: grid; gap: 1em; }
+.old-ways-log p { overflow-wrap: anywhere; }
+.old-ways-log [data-typing="true"]::after { content: "_"; animation: blink 1.25s steps(1) infinite; }
+.old-ways-gate {
+  flex: none;
+  align-self: center;
+  width: min(100%, 28em);
+  padding: .8em;
+  border: thin solid var(--faint);
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-size: .85rem;
+}
+.old-ways-track { position: relative; height: 3.2em; margin-block-start: .7em; border: thin solid currentColor; }
+.old-ways-label { position: absolute; inset: 0; display: grid; place-items: center; padding-inline-start: 2.8em; animation: blink 2.4s steps(1) infinite; }
+.old-ways-ghost { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 3.2em; height: 100%; display: grid; place-items: center; background: #000; cursor: grab; touch-action: none; }
+.old-ways-ghost:active { cursor: grabbing; }
+.old-ways-ghost:focus-visible { outline: thin solid currentColor; outline-offset: .2em; }
+.old-ways-ghost svg { width: 2.8em; height: 2.8em; shape-rendering: crispEdges; }
+.old-ways-destination { position: absolute; inset-block: .2em; inset-inline-end: .2em; width: 2.8em; opacity: .4; background: repeating-conic-gradient(currentColor 0% 25%,transparent 0% 50%) 0 0/.3em .3em; }
+.old-ways-tap { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; transform: translate(-50%, -50%); color: #000; background: #fff; font-size: 1em; line-height: 1; pointer-events: none; }
+.old-ways-tap[hidden] { display: none; }
+.old-ways-gate[data-tap="true"] .old-ways-label { visibility: hidden; }
+.old-ways-gate[data-tap="true"] .old-ways-ghost { inset-inline-start: auto; inset-inline-end: 0; color: inherit; cursor: pointer; touch-action: manipulation; box-shadow: 0 0 .35em currentColor; animation: old-ways-tap-glow 1.6s ease-in-out infinite; }
+@keyframes old-ways-tap-glow { 50% { box-shadow: 0 0 .8em currentColor; } }
+@media (prefers-reduced-motion: reduce) {
+  .old-ways-gate[data-tap="true"] .old-ways-ghost,
+  .old-ways-label, .old-ways-log [data-typing="true"]::after { animation: none; }
+}

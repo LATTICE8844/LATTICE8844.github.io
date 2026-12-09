@@ -1,0 +1,2 @@
+.files-content { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: .5em; }
+.files-globe svg { shape-rendering: crispEdges; }

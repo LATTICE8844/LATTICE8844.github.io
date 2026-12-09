@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LatticeOS — current website backup</title>
+<style>body{margin:0;background:#09060e;color:#ecdcfa;font:18px/1.5 monospace;padding:24px}main{max-width:800px;margin:30px auto;border:1px solid #ba86df;padding:24px}h1{font-size:25px;color:#dbb6f5}button,a.save{font:inherit;display:block;border:1px solid #ba86df;background:#251232;color:#fff;padding:14px;margin:16px 0;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}small{display:block;color:#c1a4d4}a{color:#dbb6f5}[hidden]{display:none!important}code,#backup-status{overflow-wrap:anywhere}</style>
+<style>dialog[data-backup-auth]{box-sizing:border-box;width:min(420px,calc(100vw - 48px));padding:0;border:1px solid #ba86df;background:#09060e;color:#ecdcfa;font:inherit;box-shadow:8px 8px 0 #251232}dialog[data-backup-auth]::backdrop{background:#09060e}.backup-auth-title{margin:0;padding:12px 18px;border-bottom:1px solid #ba86df;background:#251232;font-size:18px}.backup-auth-form{padding:24px}.backup-auth-form p{margin:0 0 18px}.backup-auth-form label{display:block;margin-bottom:6px}.backup-auth-form input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ba86df;background:#09060e;color:#fff;font:inherit}.backup-auth-form input:focus-visible,.backup-auth-form button:focus-visible{outline:2px solid #ecdcfa;outline-offset:3px}.backup-auth-form button{width:100%;margin:18px 0 0}.backup-auth-form [role=status]{min-height:1.5em;margin:12px 0 0;font-size:14px;color:#c1a4d4}</style>
+<script type="module" src="./v65/download.js" data-v65-script></script>
+<script type="module" src="../js/backup-download.js"></script></head><body>
+<dialog data-backup-auth aria-labelledby="backup-auth-title" aria-describedby="backup-auth-description">
+<h2 class="backup-auth-title" id="backup-auth-title">LatticeOS // AUTHENTICATION</h2>
+<form class="backup-auth-form" data-backup-auth-form>
+<p id="backup-auth-description">BACKUP ARCHIVE // ACCESS REQUIRED</p>
+<label for="backup-auth-password">Password</label>
+<input id="backup-auth-password" name="password" type="password" autocomplete="current-password" required aria-describedby="backup-auth-status">
+<button type="submit">UNLOCK ARCHIVE</button>
+<p id="backup-auth-status" role="status" aria-live="polite">ENTER PASSWORD TO CONTINUE</p>
+</form></dialog>
+<main data-backup-content hidden>
+<section data-v65-download>
+<h1>CURRENT WEBSITE BACKUP / v65 / 7 DEC 2026</h1>
+<p>The current website code, all 24 slides, original artwork and GIFs, transcripts, timing data, documentation, written development records, and rollback information.</p>
+<p><strong>Production audio is omitted from this download because you already have it.</strong> The complete recovery backup, including all audio and Git history, remains preserved separately.</p>
+<p>One ZIP: <strong>67.5 MiB</strong>. Start with <strong>BACKUP-START-HERE.md</strong> after extraction.</p>
+<button type="button" data-current-backup>DOWNLOAD CURRENT v65 BACKUP ZIP</button>
+<a class="save" id="current-backup-save" hidden>SAVE CURRENT v65 ZIP</a>
+<p id="current-backup-status" role="status" aria-live="polite">Click Download to prepare and verify your current backup.</p>
+<small>SHA-256: <code>5f85dc572fef6eda5696ee89a48a0774c73ce139e5488aae8aff57faae7a8217</code></small>
+<hr></section>
+<p><a href="../home.html">← Return to the existing homepage</a> · <a href="../">Opening page</a></p>
+</main></body></html>

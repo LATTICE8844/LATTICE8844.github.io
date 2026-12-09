@@ -1,0 +1,30 @@
+.files-icon {
+  position: absolute;
+  z-index: 0;
+  width: max-content;
+  max-width: calc(100% - 2em);
+  padding: .5em;
+  flex-direction: column;
+  align-items: center;
+  gap: .25em;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+.files-icon > span { flex: none; white-space: normal; }
+.files-icon svg { width: 2em; height: 2em; shape-rendering: crispEdges; }
+.files-content { background: var(--panel); }
+.files-disk {
+  flex-direction: column;
+  width: max-content;
+  max-width: 100%;
+  gap: .5em;
+  padding: .5em;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+.files-disk svg { width: 4em; height: auto; shape-rendering: crispEdges; }
+.files-disk > span { flex: none; white-space: nowrap; line-height: 1; }
+.lattice-net-content { padding: 0; overflow: hidden; background: var(--bg); }
+.lattice-net-content iframe { display: block; width: 100%; height: 100%; border: 0; }

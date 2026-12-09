@@ -1,0 +1,120 @@
+/* Staggered archive-only interference; preserve actual window geometry and controls. */
+.archive-signal-content { position: relative; }
+.archive-signal-echo { position: absolute; left: 0; right: 0; height: 100%; z-index: 2; opacity: 0; visibility: hidden; contain: paint; pointer-events: none; overflow: hidden; }
+.archive-signal-copy { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: var(--panel); overflow: hidden; pointer-events: none; }
+.archive-signal-echo-1 { clip-path: inset(0 0 82%); }
+.archive-signal-echo-2 { clip-path: inset(18% 0 60%); }
+.archive-signal-echo-3 { clip-path: inset(40% 0 38%); }
+.archive-signal-echo-4 { clip-path: inset(62% 0 18%); }
+.archive-signal-echo-5 { clip-path: inset(82% 0 0); }
+.archive-signal-content.is-signal-fault > :not(.archive-signal-echo) { opacity: 0 !important; }
+.archive-signal-content.is-signal-fault > .archive-signal-echo {
+  opacity: 1; visibility: visible; animation: archive-band-a 1480ms steps(1, end) both;
+  text-shadow: -2px 0 #d9b5ff, 2px 0 #8adcd9;
+  filter: drop-shadow(-2px 0 #b778d788) drop-shadow(2px 0 #7cd8d577);
+}
+.archive-signal-content.is-signal-fault > .archive-signal-echo-2,
+.archive-signal-content.is-signal-fault > .archive-signal-echo-4 { animation-name: archive-band-b; }
+.archive-signal-content.is-signal-fault > .archive-signal-echo-3 { animation-name: archive-band-c; }
+.archive-signal-fault[data-signal-pattern="1"] .archive-signal-echo:nth-last-child(odd) { animation-name: archive-band-c; }
+.archive-signal-fault[data-signal-pattern="2"] .archive-signal-echo { animation-direction: reverse; }
+@keyframes archive-band-a {
+  0%, 16%, 34%, 53%, 72%, 92%, 100% { transform: none; }
+  4% { transform: translateX(48px) skewX(5deg) scaleX(1.07); }
+  10% { transform: translateX(-32px); }
+  22% { transform: translateX(68px) skewX(-4deg); }
+  28% { transform: translate(-44px, 2px); }
+  40% { transform: translateX(34px) scaleX(.96); }
+  47% { transform: translateX(-18px); }
+  60% { transform: translateX(-52px) skewX(3deg); }
+  66% { transform: translateX(26px); }
+  80% { transform: translateX(22px); }
+  87% { transform: translateX(-7px); }
+}
+@keyframes archive-band-b {
+  0%, 18%, 39%, 58%, 77%, 95%, 100% { transform: none; }
+  5% { transform: translateX(-64px) skewX(-6deg); }
+  12% { transform: translateX(40px) scaleX(1.08); }
+  25% { transform: translateX(-50px); }
+  32% { transform: translate(28px, -2px); }
+  45% { transform: translateX(58px) skewX(4deg); }
+  51% { transform: translateX(-24px); }
+  64% { transform: translateX(38px); }
+  70% { transform: translateX(-17px); }
+  83% { transform: translateX(-28px); }
+  90% { transform: translateX(8px); }
+}
+@keyframes archive-band-c {
+  0%, 21%, 42%, 63%, 83%, 96%, 100% { transform: none; }
+  7% { transform: translateX(78px) skewX(7deg) scaleX(1.1); }
+  14% { transform: translateX(-54px); }
+  28% { transform: translateX(-66px) scaleX(.92); }
+  35% { transform: translateX(40px); }
+  49% { transform: translate(52px, 3px) skewX(-5deg); }
+  56% { transform: translateX(-28px); }
+  70% { transform: translateX(-36px); }
+  77% { transform: translateX(19px); }
+  89% { transform: translateX(13px); }
+}
+.archive-signal-frame { position: absolute; inset: 0; z-index: 4; border: 1px solid #ead4ff; pointer-events: none; opacity: 0; }
+.archive-signal-fault { animation: archive-chrome-corrupt 1480ms steps(1, end) both; }
+.archive-signal-fault > .archive-signal-frame { animation: archive-frame-relock 1480ms steps(1, end) both; background: repeating-linear-gradient(0deg, transparent 0 13px, #d4b3ff33 14px, transparent 16px); }
+.archive-signal-fault > .window-titlebar { background: #281636; }
+.archive-signal-fault > .window-titlebar > .window-title { animation: archive-title-slip 1480ms steps(1, end) both; text-shadow: -3px 0 #e7caff, 3px 0 #7ed1d0; }
+@keyframes archive-title-slip {
+  0%, 18%, 39%, 60%, 83%, 100% { transform: none; clip-path: inset(0); }
+  4% { transform: translateX(21px) skewX(9deg); clip-path: inset(0 0 25%); }
+  11% { transform: translateX(-13px); clip-path: inset(30% 0 0); }
+  25% { transform: translateX(-24px); clip-path: inset(10% 0 10%); }
+  32% { transform: translateX(16px); clip-path: inset(0); }
+  46% { transform: translateX(18px) skewX(-5deg); clip-path: inset(15% 0 0); }
+  53% { transform: translateX(-9px); }
+  68% { transform: translateX(-15px); clip-path: inset(0 0 20%); }
+  76% { transform: translateX(6px); clip-path: inset(0); }
+  90% { transform: translateX(4px); }
+}
+@keyframes archive-chrome-corrupt {
+  0%, 18%, 39%, 60%, 83%, 100% { border-color: var(--line); box-shadow: 0 0 4px #c57ff138, 2px 2px 0 #140c1c; }
+  4%, 25%, 46%, 68% { border-color: #f2e1ff; box-shadow: 7px 0 0 #c197e477, -6px 0 0 #75c7c477, 0 0 14px #dfb7ff99; }
+  11%, 32%, 53%, 76% { border-color: #9ed7da; box-shadow: -4px 2px 0 #b48bd799, 5px -2px 0 #74bcb866; }
+  90% { border-color: #dfbdff; box-shadow: 0 0 10px #cea6f5aa; }
+}
+@keyframes archive-frame-relock {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  4%, 25%, 46% { opacity: 1; transform: translateX(14px); clip-path: inset(0 0 48%); }
+  11%, 32%, 53% { opacity: .9; transform: translateX(-12px); clip-path: inset(40% 0 0); }
+  18%, 39%, 60% { opacity: .25; transform: none; clip-path: inset(0); }
+  68% { opacity: 1; transform: translateX(8px); clip-path: inset(0 65% 0 0); }
+  76% { opacity: .5; transform: none; clip-path: polygon(0 0,100% 0,100% 52%,98% 52%,98% 2%,0 2%); }
+  88% { opacity: .9; clip-path: inset(0); }
+  95% { opacity: 0; }
+}
+/* The original linework stays alive between bursts. No new banner or portrait art. */
+.archive-sky-grid { transform-box: view-box; transform-origin: 219px 141px; animation: archive-sky-orbit 46s linear infinite; }
+.archive-sky-dashes { animation: archive-sky-carrier 12s linear infinite; }
+.archive-sphere-ring { transform-box: view-box; transform-origin: 79px 74px; animation: archive-sphere-orbit 26s linear infinite; }
+.archive-sphere-ring-1 { animation-duration: 37s; animation-direction: reverse; }
+@keyframes archive-sky-orbit { to { transform: rotate(360deg); } }
+@keyframes archive-sky-carrier { to { stroke-dashoffset: -50; } }
+@keyframes archive-sphere-orbit { to { transform: rotate(360deg); } }
+html[data-effects="on"] [data-effects-toggle][aria-pressed="true"] { animation: archive-fx-active 3.8s ease-in-out infinite; }
+@keyframes archive-fx-active {
+  0%, 62%, 100% { background: transparent; color: var(--muted); box-shadow: none; }
+  76%, 83% { background: #3d214d; color: #faedff; border-color: #e5bdff; box-shadow: 0 0 9px #c78cf488; }
+}
+html[data-effects="off"] .archive-sky-grid,
+html[data-effects="off"] .archive-sky-dashes,
+html[data-effects="off"] .archive-sphere-ring,
+.app-window[hidden] .archive-sky-grid,
+.app-window[hidden] .archive-sky-dashes,
+.app-window[hidden] .archive-sphere-ring { animation-play-state: paused; }
+html[data-effects="off"] .archive-signal-echo,
+html[data-effects="off"] .archive-signal-frame { display: none; }
+html[data-effects="off"] .archive-signal-content > :not(.archive-signal-echo) { opacity: revert !important; }
+@media (prefers-reduced-motion: reduce) {
+  .archive-sky-grid, .archive-sky-dashes, .archive-sphere-ring,
+  .archive-signal-fault, .archive-signal-frame, [data-effects-toggle],
+  .archive-signal-fault > .window-titlebar > .window-title { animation: none !important; }
+  .archive-signal-echo { display: none; }
+  .archive-signal-content > :not(.archive-signal-echo) { opacity: revert !important; }
+}

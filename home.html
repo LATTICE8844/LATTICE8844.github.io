@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-effects="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a060e" />
+    <meta
+      name="description"
+      content="lattice_archive://The_Thrashing_Floor — a living LatticeOS desktop archive, with the LATTICE GIRL audio player."
+    />
+    <title>lattice_archive://The_Thrashing_Floor</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/terminal.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./immersion.css" />
+    <link rel="stylesheet" href="./window-signals.css" />
+    <script type="module" src="./js/desktop.js"></script>
+  </head>
+  <body>
+    <svg
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="folder-icon" viewBox="0 0 24 20">
+        <path
+          d="M2 5V2h7l3 3h10v13H2Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="miter"
+        />
+      </symbol>
+      <symbol id="file-icon" viewBox="0 0 24 24">
+        <path
+          d="M5 2h9l5 5v15H5Z M14 2v6h5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </symbol>
+      <symbol id="sound-icon" viewBox="0 0 24 24">
+        <path
+          d="M3 9h4l5-5v16l-5-5H3Z M16 8v8 M20 5v14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </symbol>
+    </svg>
+
+    <header class="system-bar">
+      <span class="system-brand">LatticeOS v0.9.7</span>
+      <span class="bar-separator">│</span>
+      <span class="system-location"
+        >lattice_archive://The_Thrashing_Floor</span
+      >
+      <span class="bar-separator user-separator">│</span>
+      <span class="system-user">user: viewer</span>
+      <span class="bar-separator access-separator">│</span>
+      <span class="system-access">access: read-only</span>
+      <span class="terminal-id">[ SO2 ]</span>
+      <time id="system-clock" aria-label="System time"></time>
+    </header>
+
+    <div class="os-layout">
+      <aside class="sidebar" aria-label="Desktop applications">
+        <div class="boot-log" aria-label="System boot log">
+          <div>LatticeOS (experimental)</div>
+          <div>memory test... ok</div>
+          <div>netlink... ok</div>
+          <div>archive mount... ok</div>
+          <div>the_lattice_tapes.. found</div>
+          <div>&gt; login: viewer</div>
+          <div>&gt; password: *********</div>
+          <div>authenticating...</div>
+          <div>access granted.</div>
+          <div class="terminal-prompt">&gt; <span class="cursor">_</span></div>
+        </div>
+
+        <div class="archive-browser">
+          <div class="directory-heading">
+            <span>/archive/</span><div class="directory-tools"><button type="button" class="effects-toggle" data-effects-toggle aria-label="Ambient effects" aria-pressed="false" disabled>FX OFF</button><span aria-hidden="true">⊞</span></div>
+          </div>
+          <nav class="desktop-icons" aria-label="Archive folders">
+            <button
+              class="desktop-icon is-selected"
+              data-open="overview"
+              title="Open overview.txt"
+            >
+              <svg><use href="#folder-icon" /></svg><span>overview</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="geometry"
+              title="Open pole_geometry.draco"
+            >
+              <svg><use href="#folder-icon" /></svg><span>astronomy/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="egypt"
+              title="Open ancient_egypt/summary.txt"
+            >
+              <svg><use href="#folder-icon" /></svg><span>egypt/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="india"
+              title="Open purana_india/summary.txt"
+            >
+              <svg><use href="#folder-icon" /></svg><span>purana_india/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="greece"
+              title="Open greco_roman/summary.txt"
+            >
+              <svg><use href="#folder-icon" /></svg><span>greco_roman/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="east"
+              title="Open east_asia_mesopotamia/summary.txt"
+            >
+              <svg><use href="#folder-icon" /></svg
+              ><span>east_asia_mesopotamia/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="entities"
+              title="Open key_entities.txt"
+            >
+              <svg><use href="#folder-icon" /></svg><span>analysis/</span>
+            </button>
+            <button
+              class="desktop-icon"
+              data-open="conclusion"
+              title="Open conclusion.txt"
+            >
+              <svg><use href="#file-icon" /></svg><span>conclusion.txt</span>
+            </button>
+            <button class="desktop-icon" data-open="monitor" title="Open Creature" disabled><svg><use href="#file-icon" /></svg><span>Creature</span></button>
+          </nav>
+          <button
+            class="audio-shortcut"
+            data-open="player"
+            aria-label="Open LATTICE GIRL audio player"
+          >
+            <img
+              src="./assets/lattice-girl.png"
+              alt=""
+              width="48"
+              height="48"
+            />
+            <span
+              ><strong>LATTICE GIRL</strong
+              ><small>audio_player.exe</small></span
+            >
+            <span class="shortcut-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="stabilize-shortcut" type="button" data-stabilize-lattice disabled title="Restore the archive layout, close Creature, and stop ambient effects. Music continues."><span>Creature</span><strong>Stabilize Lattice</strong><span aria-hidden="true">↶</span></button>
+        </div>
+
+        <div class="system-info">
+          <div>[system]</div>
+          <div>records: 37</div>
+          <div>media: 12</div>
+          <div>diagrams: 6</div>
+          <div>status: complete</div>
+          <div class="terminal-prompt">&gt; <span class="cursor">_</span></div>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-square"></span> <span data-signal-label>archive mounted</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <div class="archive-masthead">
+          <h1>
+            lattice_archive://The_Thrashing_Floor<span
+              class="cursor masthead-cursor"
+              >_</span
+            >
+          </h1>
+          <div class="archive-banner">
+            <h2>:: The Trashing Floor ::</h2>
+          </div>
+        </div>
+        <div id="desktop" class="desktop" aria-label="Desktop windows">
+          <button type="button" class="desktop-icon legacy-site-icon" data-legacy-site data-legacy-url="https://lattice.framer.website/" aria-haspopup="dialog" aria-label="THE OLD WAYS — open Creature message">
+            <svg viewBox="180 300 900 690" aria-hidden="true" focusable="false">
+              <image href="./assets/the-old-ways-stump.png" width="1254" height="1254"/>
+            </svg>
+            <span>THE OLD WAYS</span>
+          </button>
+        </div>
+        <footer class="taskbar" aria-label="Open and minimized windows">
+          <span class="taskbar-prompt" aria-hidden="true">&gt;</span>
+          <div id="taskbar-windows" class="taskbar-windows"></div>
+          <span class="taskbar-status" id="taskbar-status"
+            ><span data-signal-label>system ready</span><span class="cursor"> ▪</span></span
+          >
+        </footer>
+      </main>
+    </div>
+    <div class="screen-texture" aria-hidden="true"></div>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <noscript
+      ><div class="noscript-message">
+        JavaScript is required to open archive windows and play audio.
+      </div></noscript
+    >
+  </body>
+</html>
