@@ -1,0 +1,68 @@
+{
+  "verifiedTracks": 7,
+  "tracks": [
+    {
+      "track": "TEAR_OUT_THE_LIGHT",
+      "bytes": 94560816,
+      "sha256": "4be0768452d220724444bb854a2c3fec948a66fa1d6d687051cbbc6f2e301b48",
+      "pcmSha256": "2693a909c3ceae60dc538a10e1cb855f52b51771524d59f491b2117d82a5bc3a",
+      "matchesOriginal": true,
+      "pieces": 3,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "OUT_THE_BASEMENT",
+      "bytes": 154152816,
+      "sha256": "7d8068bddf7d01182e168a8e28dba237b1741bba1a42a5b0fd67e5fdcc5afa51",
+      "pcmSha256": "15b129855f4fad448a4444d3a8967403a8b99764f02fdfee18c46a096ef74cb4",
+      "matchesOriginal": true,
+      "pieces": 5,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "DRAG_ME",
+      "bytes": 138240816,
+      "sha256": "7a22238dcb24139e190ed1063fe03b1160d6f97eab4f78e13a873928ce84c877",
+      "pcmSha256": "203455211da226130616bdcab6a1386cf3e8133f906bdcbd2edbe87bf7541404",
+      "matchesOriginal": true,
+      "pieces": 5,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "JUMP_IN",
+      "bytes": 129357144,
+      "sha256": "cb8482e6354c26285572a3488b5081b7f555207dbffa098727b91c77aca77b95",
+      "pcmSha256": "c42125689b5e271f1162bbddd7ae65d3bae348d0049abf3580abba0ceee8c148",
+      "matchesOriginal": true,
+      "pieces": 4,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "TIGHT_WITH_THE_KNOTS",
+      "bytes": 118146552,
+      "sha256": "f538b2c379e04fd825fca4525c67222f13d227bf0d8884d4b744b11c08b5f152",
+      "pcmSha256": "b037896833ed8da7534c109fb62af44ce6701a833c3b07926f25689ba4ed7687",
+      "matchesOriginal": true,
+      "pieces": 4,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "WOUNDED_HEALER",
+      "bytes": 132336816,
+      "sha256": "f1abb9b2af4cb2866c0aa452cc326785febbd7d5e77bf9528c9140a5f617b324",
+      "pcmSha256": "4fe4b20e4ec41a328229b058300bc3efbd591580d7999df3f66aa1f96b1c9291",
+      "matchesOriginal": true,
+      "pieces": 4,
+      "overviewPeaks": 4096
+    },
+    {
+      "track": "ARE_YOU_THERE",
+      "bytes": 121319912,
+      "sha256": "a7bacbeda2c89c275eea41c788c32edc0a6320ac1cab59357415f19e02184864",
+      "pcmSha256": "507f25db07ab4fdb5180345b96fec7260a1bf96c42534e4476a4d33bf67ccc6e",
+      "matchesOriginal": true,
+      "pieces": 4,
+      "overviewPeaks": 4096
+    }
+  ]
+}

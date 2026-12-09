@@ -1,0 +1,18 @@
+✔ Safari two-byte probes, open ranges, suffixes and clipped endings use exact HTTP range semantics (0.983806ms)
+✔ piece plan spans boundaries without gaps, overlaps or sequential whole-song reconstruction (0.945889ms)
+✔ small probes and cross-piece ranges return exact original bytes with truthful status and length (37.752794ms)
+✔ full stream matches every original byte while HEAD and invalid ranges never fetch audio (4.496183ms)
+✔ seeking/closing cancellation aborts the active request and prevents downloading later pieces (8.981388ms)
+✔ truncated payloads and incorrect remote ranges fail instead of silently corrupting original samples (2.956587ms)
+✔ native file delivery preserves every byte and cached source selection stays synchronous (3.450272ms)
+✔ next-song preparation deduplicates, survives Pause and keeps first/current/next storage bounded (3.209149ms)
+✔ Chromium prepares range transport once and later track selection does not await a download (0.75495ms)
+✔ unsupported environments and empty bonus sources preserve the existing source (0.220193ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.930863

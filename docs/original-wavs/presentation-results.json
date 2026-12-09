@@ -1,0 +1,95 @@
+{
+  "base": "http://127.0.0.1:4181",
+  "checks": [
+    {
+      "name": "desktop initial FX active"
+    },
+    {
+      "name": "lattice-net desktop first-drag native audio, transcript and GIF",
+      "time": 1.018222
+    },
+    {
+      "name": "lattice-net desktop native seeking, slide image, close and recall"
+    },
+    {
+      "name": "lattice-net-noah desktop first-drag native audio, transcript and GIF",
+      "time": 1.071607
+    },
+    {
+      "name": "lattice-net-noah desktop native seeking, slide image, close and recall"
+    },
+    {
+      "name": "lattice-net-calendar desktop first-drag native audio, transcript and GIF",
+      "time": 1.007794
+    },
+    {
+      "name": "lattice-net-calendar desktop native seeking, slide image, close and recall"
+    },
+    {
+      "name": "lattice-net-layer004 desktop first-drag native audio, transcript and GIF",
+      "time": 1.02198
+    },
+    {
+      "name": "lattice-net-layer004 desktop native seeking, slide image, close and recall"
+    },
+    {
+      "name": "lattice-net-layer001 desktop first-drag native audio, transcript and GIF",
+      "time": 1.034312
+    },
+    {
+      "name": "lattice-net-layer001 desktop native seeking, slide image, close and recall"
+    },
+    {
+      "name": "No JavaScript page errors"
+    }
+  ],
+  "errors": [],
+  "presentations": [
+    {
+      "app": "lattice-net",
+      "mobile": false,
+      "time": 1.018222,
+      "muted": false,
+      "volume": 1,
+      "text": "Have you ever wondered h",
+      "gif": "http://127.0.0.1:4181/prototype/lattice-net/media/creature-loop.gif"
+    },
+    {
+      "app": "lattice-net-noah",
+      "mobile": false,
+      "time": 1.071607,
+      "muted": false,
+      "volume": 1,
+      "text": "What disappears f",
+      "gif": "http://127.0.0.1:4181/prototype/lattice-net-noah/media/creature-loop.gif"
+    },
+    {
+      "app": "lattice-net-calendar",
+      "mobile": false,
+      "time": 1.007794,
+      "muted": false,
+      "volume": 1,
+      "text": "Gree",
+      "gif": "http://127.0.0.1:4181/prototype/lattice-net-calendar/media/creature-loop.gif"
+    },
+    {
+      "app": "lattice-net-layer004",
+      "mobile": false,
+      "time": 1.02198,
+      "muted": false,
+      "volume": 1,
+      "text": "Greetings, I",
+      "gif": "http://127.0.0.1:4181/prototype/lattice-net-layer004/media/creature-loop.gif"
+    },
+    {
+      "app": "lattice-net-layer001",
+      "mobile": false,
+      "time": 1.034312,
+      "muted": false,
+      "volume": 1,
+      "text": "Greetin",
+      "gif": "http://127.0.0.1:4181/prototype/lattice-net-layer001/media/creature-loop.gif"
+    }
+  ],
+  "phoneMode": "Chromium touch emulation; not physical iPhone Safari"
+}

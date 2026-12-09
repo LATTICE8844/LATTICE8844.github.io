@@ -1,0 +1,7 @@
+PASS byte-identical public original WAV: TEAR_OUT_THE_LIGHT 94560816
+PASS byte-identical public original WAV: OUT_THE_BASEMENT 154152816
+PASS byte-identical public original WAV: DRAG_ME 138240816
+PASS byte-identical public original WAV: JUMP_IN 129357144
+PASS byte-identical public original WAV: TIGHT_WITH_THE_KNOTS 118146552
+PASS byte-identical public original WAV: WOUNDED_HEALER 132336816
+PASS byte-identical public original WAV: ARE_YOU_THERE 121319912
