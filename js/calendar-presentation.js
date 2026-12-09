@@ -74,7 +74,7 @@ function installNetPresentation(desktop, manager, target) {
   const sync = () => {
     if (disposed) return;
     const phaseChanged = terminal.phase !== lastPhase; lastPhase = terminal.phase;
-    const next = ['boot', 'connection', 'connecting'].includes(terminal.phase);
+    const next = ['boot', 'preparing', 'connection', 'connecting'].includes(terminal.phase);
     child.body.classList.toggle('net-incoming', next);
     child.body.classList.toggle('net-normal', !win.maximized);
     if (next !== incoming) {
@@ -132,7 +132,7 @@ export function installCalendarPresentation(desktop, manager) {
   };
   const markReady = event => {
     if (!event.detail || event.detail !== event.currentTarget.contentDocument) return;
-    if (slideDocument !== event.detail) {
+    if (manager.windows.get(NET_ID)?.open && slideDocument !== event.detail) {
       clearSlides(); slideDocument = event.detail;
       slides = installNetSlides(desktop, manager, event.detail);
       presentation = installNetPresentation(desktop, manager, event.currentTarget);
@@ -165,6 +165,8 @@ export function installCalendarPresentation(desktop, manager) {
   };
   const opened = event => {
     if (event.detail.id === FILES_ID) prepare();
+    if (event.detail.id === NET_ID && frame()?.dataset.netReady === "true")
+      markReady({ detail: frame().contentDocument, currentTarget: frame() });
   };
   const closed = event => {
     if (event.detail.id === NET_ID) {

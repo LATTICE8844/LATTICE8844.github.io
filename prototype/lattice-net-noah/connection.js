@@ -13,6 +13,7 @@ export async function prepareRecording(audio, {fetchRecording=fetch, urls=URL}={
 export class ConnectedLatticeNet extends LatticeNet {
  constructor(document,data,options={}) {
   super(document,data,options);
+  this.loadTranscript=options.loadTranscript;this.transcriptReady=!this.loadTranscript;this.transcriptPromise=null;this.transcriptFailed=false;
   this.gate=document.createElement('section');
   this.gate.className='net-connect';this.gate.hidden=true;
   this.gate.setAttribute('aria-label','LATTICE NET connection');
@@ -57,14 +58,30 @@ export class ConnectedLatticeNet extends LatticeNet {
   this.handle.setAttribute('aria-valuenow',String(Math.round(this.progress*100)));
  }
  start(){
+  if(this.document.body.classList.contains('net-managed'))this.audio.preload='auto';
   super.start();
   const portrait=this.document.querySelector('[data-portrait]');
   portrait.classList.add('net-missing');
   portrait.replaceChildren(...this.document.querySelector('.net-missing:not([data-portrait])').cloneNode(true).childNodes);
   this.position(0);
+  if(this.loadTranscript&&!this.transcriptReady&&!this.transcriptPromise){
+   this.transcriptFailed=false;
+   this.transcriptPromise=this.loadTranscript().then(data=>{
+    this.data=data;this.transcriptReady=true;this.transcriptPromise=null;
+    if(this.phase==='preparing'){this.phase='boot';this.beginDialogue();}
+   },()=>{
+    this.transcriptPromise=null;this.transcriptFailed=true;
+    if(this.phase!=='closed')this.status.textContent='TRANSCRIPT UNAVAILABLE // RESET TO RETRY';
+   });
+  }
  }
  beginDialogue(){
   if(this.phase!=='boot')return;
+  if(!this.transcriptReady){
+   this.phase='preparing';
+   this.status.textContent=this.transcriptFailed?'TRANSCRIPT UNAVAILABLE // RESET TO RETRY':'PREPARING TRANSCRIPT';
+   return;
+  }
   this.phase='connection';this.gate.hidden=false;this.position(0);this.status.textContent='AWAITING CONNECTION';
  }
  connect(){
@@ -93,10 +110,14 @@ export class ConnectedLatticeNet extends LatticeNet {
 if(typeof document!=='undefined'&&document.documentElement.hasAttribute('data-connection-gate')){
  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./connection.css',import.meta.url).href;document.head.append(css);
  if(new URLSearchParams(location.search).has('managed'))document.body.classList.add('net-managed');
- const data=await fetch(new URL('./transcript.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Transcript unavailable');return r.json();});
- const releaseRecording=await prepareRecording(document.querySelector('audio'));
+ const managed=document.body.classList.contains('net-managed');
+ const readTranscript=async()=>fetch(new URL('./transcript.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Transcript unavailable');return r.json();});
+ // These alignment flags match all four approved recordings; original words load only on selection.
+ const data=managed?{turns:[],alignmentAvailable:true,alignmentAccuracyValidated:false}:await readTranscript();
+ // GitHub Pages supports native Range requests; managed recordings load only on selection.
+ const releaseRecording=document.body.classList.contains('net-managed')?()=>{}:await prepareRecording(document.querySelector('audio'));
  window.addEventListener('pagehide',event=>{if(!event.persisted)releaseRecording();});
- const terminal=new ConnectedLatticeNet(document,data);window.latticeNet=terminal;
+ const terminal=new ConnectedLatticeNet(document,data,managed?{loadTranscript:readTranscript}:{});window.latticeNet=terminal;
  if(new URLSearchParams(location.search).has('standby'))window.frameElement?.dispatchEvent(new CustomEvent('lattice-net-ready',{detail:document}));
  else terminal.start();
 }
