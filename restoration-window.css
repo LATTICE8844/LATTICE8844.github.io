@@ -1,0 +1,12 @@
+/* Encounter-local typography/centering; shared Creature chrome is unchanged. */
+.restoration-window .restoration-message { margin: 0; text-align: center; }
+html[data-effects="on"]:not([data-stabilized="true"]) .restoration-message {
+  animation: restoration-glow .36s ease-in-out 5;
+}
+@keyframes restoration-glow {
+  0%, 100% { opacity: .72; text-shadow: var(--glow); }
+  50% { opacity: 1; text-shadow: 0 0 .35em currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restoration-message { animation: none !important; }
+}

@@ -1,3 +1,5 @@
+import { startSnakeDismissal } from "./admin-snakes.js";
+
 // Only missing layers; Canaan/Noah and existing 001/004/006 remain untouched.
 export function installLayerPlaceholders(desktop, manager) {
   const id = 'layer-restoration';
@@ -22,13 +24,52 @@ export function installLayerPlaceholders(desktop, manager) {
   };
   const content = manager.apps.files.content;
   manager.apps.files.content = () => content() + missing.map(([number,roman]) => `<button type="button" class="desktop-icon files-disk" data-layer-pending="${number}" aria-label="Layer ${String(number).padStart(3,'0')} restoration underway">${icon(roman)}<span>LAYER // ${String(number).padStart(3,'0')}</span></button>`).join('');
-  manager.apps[id] = {title:'THE SYSTEM BUG',task:'THE SYSTEM BUG',content:()=>'<p role="status">Restoration Underway</p>'};
-  let timer = null;
-  const cancel = () => { clearTimeout(timer); timer = null; };
+  manager.apps[id] = {
+    title:'THE SYSTEM BUGS', task:'THE SYSTEM BUGS',
+    className:'creature-identity-window restoration-window',
+    contentClass:'creature-identity-content',
+    content:()=>'<p class="creature-identity-message restoration-message" role="status">Restoration Underway</p>',
+  };
+  const document = desktop.ownerDocument, view = document.defaultView;
+  const style = document.createElement('link'); style.rel = 'stylesheet';
+  style.href = new URL('../restoration-window.css', import.meta.url).href;
+  document.head.append(style);
+  const motion = view.matchMedia('(prefers-reduced-motion: reduce)');
+  const allowed = () => document.documentElement.dataset.effects === 'on'
+    && document.documentElement.dataset.stabilized !== 'true' && !motion.matches;
+  let timer = null, animation = null, scattering = false, messageNode = null, pulseEnd = null;
+  const clearPulse = () => { clearTimeout(timer); timer = null; messageNode?.removeEventListener('animationend',pulseEnd); messageNode = pulseEnd = null; };
+  const cancel = () => { clearPulse(); const active = animation; animation = null; active?.cancel(); };
+  const dismiss = () => {
+    clearPulse();
+    const win = manager.windows.get(id);
+    if (!win?.open) return;
+    if (allowed() && !win.minimized) {
+      const started = view.performance.now();
+      animation = startSnakeDismissal(win.el, {
+        zIndex:manager.zIndex + 1,
+        now:()=>started + (view.performance.now() - started) * 2.8,
+        onComplete:()=>{animation = null;},
+      });
+    }
+    scattering = true; manager.close(id); scattering = false;
+  };
   desktop.addEventListener('click', event => {
     if (!event.target.closest('[data-layer-pending]')) return;
     cancel(); manager.open(id);
-    timer = setTimeout(() => { timer = null; manager.close(id); },3500);
+    const message = manager.windows.get(id).el.querySelector('.restoration-message');
+    message.style.animation = 'none'; void message.offsetWidth; message.style.animation = '';
+    // Five 360ms glow pulses, followed by about 1.7s of the existing snake effect.
+    messageNode = message;
+    pulseEnd = event => { if (event.animationName === 'restoration-glow') dismiss(); };
+    message.addEventListener('animationend',pulseEnd);
+    timer = setTimeout(dismiss,allowed() ? 2100 : 1800);
   });
-  desktop.addEventListener('windowclosed',event=>{if(event.detail.id===id)cancel();});
+  desktop.addEventListener('windowclosed',event=>{if(event.detail.id===id && !scattering)cancel();});
+  const stopMotion = () => { if (!allowed()) { animation?.cancel(); animation = null; } };
+  const observer = new view.MutationObserver(stopMotion);
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-effects','data-stabilized']});
+  motion.addEventListener?.('change',stopMotion);
+  view.addEventListener('resize',()=>animation?.resize());
+  view.addEventListener('pagehide',cancel);
 }

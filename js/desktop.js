@@ -1,4 +1,4 @@
-import { installLayerPlaceholders } from './layer-placeholders.js?v=placeholder-art-1';
+import { installLayerPlaceholders } from './layer-placeholders.js?v=restoration-snakes-1';
 import { APPS } from "./content.js";
 import { WindowManager } from "./windows.js";
 import { AudioPlayer } from "./player.js";
