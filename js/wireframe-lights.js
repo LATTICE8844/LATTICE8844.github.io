@@ -178,7 +178,7 @@ export class TravelingWireframe {
       group.append(halo, core); drawing.append(group); svg.append(sprite);
       return { group, gradient, halo, core, sprite, drawing, size };
     });
-    const floating = host.matches('.app-window');
+    const floating = single || host.matches('.app-window');
     if (floating) {
       svg.classList.add('wireframe-light-floating');
       svg.style.setProperty('--wireframe-light-orange', this.view.getComputedStyle(host).getPropertyValue('--wireframe-light-orange'));
@@ -207,6 +207,10 @@ export class TravelingWireframe {
     record.svg.style.top = `${r.top + record.host.clientTop}px`;
     record.svg.style.width = `${record.host.clientWidth}px`;
     record.svg.style.height = `${record.host.clientHeight}px`;
+    if (record.single) {
+      const strip = record.host.closest('.taskbar-windows').getBoundingClientRect();
+      record.svg.style.clipPath = `inset(0 ${Math.max(0, r.right - strip.right)}px 0 ${Math.max(0, strip.left - r.left)}px)`;
+    }
   }
 
   positionWindows() {
@@ -215,7 +219,6 @@ export class TravelingWireframe {
 
   exposed(host) {
     if (!host.isConnected || host.hidden || host.closest('[hidden]')) return false;
-    if (host.matches('.task-button') && !host.classList.contains('is-minimized')) return false;
     const r = host.getBoundingClientRect(), w = this.view.innerWidth, h = this.view.innerHeight;
     if (!r.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= w || r.top >= h) return false;
     // Covered ordinary windows still contribute their orange traces.
@@ -304,7 +307,7 @@ export async function installWireframeLights(desktop, manager, options) {
   const document = desktop.ownerDocument;
   if (!stylesheets.has(document)) {
     const link = document.createElement('link'); link.rel = 'stylesheet';
-    link.href = new URL('../wireframe-lights.css', import.meta.url).href;
+    link.href = new URL('../wireframe-lights.css?v=wireframe-correction-2', import.meta.url).href;
     link.setAttribute('data-wireframe-light-style', '');
     const ready = new Promise((resolve, reject) => {
       link.addEventListener('load', resolve, { once: true });

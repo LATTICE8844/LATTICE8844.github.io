@@ -419,13 +419,15 @@ test('concurrent installers wait for CSS, share one controller, and clean up its
   assert.equal(one.frameId, null);
 });
 
-test('covered regular windows remain eligible while restored taskbar buttons stay unlit', () => {
+test('covered regular windows remain eligible while hidden taskbar buttons stay unlit', () => {
   const controller={view:{innerWidth:900,innerHeight:600},document:{elementFromPoint(){throw Error('Covered window must not be culled by hit testing')}}};
   const host={isConnected:true,hidden:false,closest(){return null},matches(s){return s==='.app-window'},getBoundingClientRect(){return{left:10,top:20,right:300,bottom:220,width:290,height:200}}};
   assert.equal(TravelingWireframe.prototype.exposed.call(controller,host),true);
   host.hidden=true;assert.equal(TravelingWireframe.prototype.exposed.call(controller,host),false);host.hidden=false;
-  host.matches=s=>s==='.task-button';host.classList={contains(){return false}};
+  host.matches=s=>s==='.task-button';host.hidden=true;
   assert.equal(TravelingWireframe.prototype.exposed.call(controller,host),false);
+  host.hidden=false;host.contains=node=>node===host;controller.document.elementFromPoint=()=>host;
+  assert.equal(TravelingWireframe.prototype.exposed.call(controller,host),true);
 });
 
 test('detached window lights follow viewport geometry without moving the real window',()=>{
