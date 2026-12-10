@@ -31,6 +31,7 @@ export function initialLayout(width, height) {
     monitor,
     "system-admin": { ...monitor },
     files: { ...monitor },
+    "layer-restoration": { ...monitor, width: Math.min(320, monitor.width), height: Math.min(140, monitor.height) },
     "old-ways": { ...monitor, x: Math.max(0, Math.floor((width - creatureWidth) / 2)), width: creatureWidth },
     "system-whispers": { ...monitor, x: Math.max(0, Math.floor((width - creatureWidth) / 2)), width: creatureWidth },
     "lattice-net": {
