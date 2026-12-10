@@ -50,7 +50,9 @@ export async function preloadFrames(frames) {
       frame.addEventListener("error", () => reject(new Error("An original opening PNG is missing or could not load")), { once: true });
     });
     if (!frame.naturalWidth || !frame.naturalHeight) throw new Error("An original opening PNG is missing or could not load");
-    await frame.decode();
+    // A loaded PNG is ready. Safari's optional decode promise can reject or
+    // remain unsettled on cache/navigation changes; it must not gate the story.
+    try { frame.decode?.().catch(() => {}); } catch {}
   }));
   if (frames[0].naturalWidth !== frames[1].naturalWidth || frames[0].naturalHeight !== frames[1].naturalHeight) throw new Error("Opening frames must have identical dimensions to prevent movement");
   return { width: frames[0].naturalWidth, height: frames[0].naturalHeight };

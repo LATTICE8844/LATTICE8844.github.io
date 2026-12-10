@@ -1,4 +1,4 @@
-import { startSnakeDismissal } from "./admin-snakes.js";
+import { startSnakeDismissal } from "./admin-snakes.js?v=snake-variants-1";
 
 // Only missing layers; Canaan/Noah and existing 001/004/006 remain untouched.
 export function installLayerPlaceholders(desktop, manager) {
@@ -38,6 +38,7 @@ export function installLayerPlaceholders(desktop, manager) {
   const allowed = () => document.documentElement.dataset.effects === 'on'
     && document.documentElement.dataset.stabilized !== 'true' && !motion.matches;
   let timer = null, animation = null, scattering = false, messageNode = null, pulseEnd = null;
+  let nextPattern = 0, pattern = 0;
   const clearPulse = () => { clearTimeout(timer); timer = null; messageNode?.removeEventListener('animationend',pulseEnd); messageNode = pulseEnd = null; };
   const cancel = () => { clearPulse(); const active = animation; animation = null; active?.cancel(); };
   const dismiss = () => {
@@ -45,10 +46,9 @@ export function installLayerPlaceholders(desktop, manager) {
     const win = manager.windows.get(id);
     if (!win?.open) return;
     if (allowed() && !win.minimized) {
-      const started = view.performance.now();
       animation = startSnakeDismissal(win.el, {
         zIndex:manager.zIndex + 1,
-        now:()=>started + (view.performance.now() - started) * 2.8,
+        pattern, durationScale:1 / 2.8, extraDurationMs:200,
         onComplete:()=>{animation = null;},
       });
     }
@@ -56,10 +56,11 @@ export function installLayerPlaceholders(desktop, manager) {
   };
   desktop.addEventListener('click', event => {
     if (!event.target.closest('[data-layer-pending]')) return;
+    pattern = nextPattern; nextPattern = (nextPattern + 1) % 3;
     cancel(); manager.open(id);
     const message = manager.windows.get(id).el.querySelector('.restoration-message');
     message.style.animation = 'none'; void message.offsetWidth; message.style.animation = '';
-    // Five 360ms glow pulses, followed by about 1.7s of the existing snake effect.
+    // Five unchanged 360ms pulses; snake paths now last exactly 200ms longer.
     messageNode = message;
     pulseEnd = event => { if (event.animationName === 'restoration-glow') dismiss(); };
     message.addEventListener('animationend',pulseEnd);
