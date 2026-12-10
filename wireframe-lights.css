@@ -1,0 +1,38 @@
+/* Local accent from the approved reference; existing violet tokens/borders remain. */
+.wireframe-light-host { --wireframe-light-orange: #ec5b34; }
+.wireframe-light-host:not(.app-window) { position: relative; }
+.wireframe-light-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  contain: paint;
+}
+.wireframe-light-overlay * { pointer-events: none; }
+.wireframe-light-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  contain: strict;
+  will-change: transform, opacity;
+}
+.wireframe-light-point { stop-color: var(--wireframe-light-orange); }
+.wireframe-light-trail { stop-color: var(--line); }
+.wireframe-light-core, .wireframe-light-halo {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+.wireframe-light-core { stroke-width: 1.4; }
+.wireframe-light-halo { stroke-width: 3.5; opacity: .24; }
+html:not([data-effects="on"]) .wireframe-light-overlay,
+html[data-stabilized="true"] .wireframe-light-overlay,
+.wireframe-light-overlay[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wireframe-light-overlay { display: none !important; }
+}

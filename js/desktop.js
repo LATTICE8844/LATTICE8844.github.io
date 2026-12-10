@@ -95,4 +95,9 @@ immersionReady.then(() => {
   for (const utility of [files, secondPresentation, calendarPresentation, layer004Presentation, layer001Presentation]) utility.prepare();
 });
 
+// Optional decoration reads the already-created music analyser; it never starts audio.
+export const wireframeReady = immersionReady.then(active => active && import("./wireframe-lights.js")
+  .then(({ installWireframeLights }) => installWireframeLights(desktop, manager, { readPlayer: () => player })))
+  .catch(error => { console.warn("Wireframe lighting unavailable:", error); return null; });
+
 export { manager, immersion, immersionReady, systemAdmin, files, systemWhispers };
