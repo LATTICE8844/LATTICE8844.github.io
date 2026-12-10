@@ -1,4 +1,4 @@
-import { installLayerPlaceholders } from './layer-placeholders.js';
+import { installLayerPlaceholders } from './layer-placeholders.js?v=placeholder-art-1';
 import { APPS } from "./content.js";
 import { WindowManager } from "./windows.js";
 import { AudioPlayer } from "./player.js";
