@@ -133,7 +133,7 @@ export class MusicActivity {
 export const REACTIVE_STYLES = Object.freeze([
   { brightness: .72, radius: 20, trail: 12, halo: .24, width: 3.5 },
   { brightness: .94, radius: 24, trail: 16, halo: .48, width: 5 },
-  { brightness: 1, radius: 28, trail: 20, halo: .85, width: 7 },
+  { brightness: 1, radius: 36, trail: 30, halo: 1, width: 10 },
 ]);
 
 export class TravelingWireframe {
@@ -184,7 +184,7 @@ export class TravelingWireframe {
     svg.setAttribute('hidden', '');
     const single = host.matches('.task-button');
     const lights = Array.from({ length: single ? 1 : this.envelope.maxLights }, (_, index) => {
-      const size = (28 + 20 + 4) * 2;
+      const size = (36 + 30 + 4) * 2;
       const sprite = this.document.createElement('div'); sprite.className = 'wireframe-light-sprite';
       sprite.style.width = `${size}px`; sprite.style.height = `${size}px`;
       const drawing = element(this.document, 'svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}`, focusable: 'false' });
@@ -358,7 +358,7 @@ export async function installWireframeLights(desktop, manager, options) {
   const document = desktop.ownerDocument;
   if (!stylesheets.has(document)) {
     const link = document.createElement('link'); link.rel = 'stylesheet';
-    link.href = new URL('../wireframe-lights.css?v=reactive-tiers-1', import.meta.url).href;
+    link.href = new URL('../wireframe-lights.css?v=stage3-boost-1', import.meta.url).href;
     link.setAttribute('data-wireframe-light-style', '');
     const ready = new Promise((resolve, reject) => {
       link.addEventListener('load', resolve, { once: true });
