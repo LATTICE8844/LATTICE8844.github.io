@@ -114,12 +114,36 @@ export function localBorderPath(path, head, size) {
   return d;
 }
 
+// Local visual analysis only: relative loudness plus positive band-energy change.
+export class MusicActivity {
+  constructor() { this.reset(); }
+  reset() { this.tier = 0; this.reference = 0; this.previous = [0, 0, 0]; this.hold = 0; }
+  update(rms, bands, dt) {
+    if (rms < .0015) { this.reset(); return this.tier; }
+    const prior = this.reference || rms;
+    const flux = bands.reduce((sum, v, i) => sum + Math.max(0, v - this.previous[i]), 0) / 3;
+    this.previous = bands.slice();
+    this.reference = prior + (rms - prior) * (1 - Math.exp(-dt / 3));
+    if (rms > Math.max(.025, prior * 1.28) || (this.tier > 0 && flux > .045)) this.hold = .65;
+    else this.hold = Math.max(0, this.hold - dt);
+    this.tier = this.hold > 0 ? 2 : 1;
+    return this.tier;
+  }
+}
+export const REACTIVE_STYLES = Object.freeze([
+  { brightness: .72, radius: 20, trail: 12, halo: .24, width: 3.5 },
+  { brightness: .94, radius: 24, trail: 16, halo: .48, width: 5 },
+  { brightness: 1, radius: 28, trail: 20, halo: .85, width: 7 },
+]);
+
 export class TravelingWireframe {
   constructor(desktop, manager, { readPlayer = () => null } = {}) {
     this.desktop = desktop; this.manager = manager; this.readPlayer = readPlayer;
     this.document = desktop.ownerDocument; this.view = this.document.defaultView;
     this.root = this.document.documentElement; this.records = new Map();
     this.envelope = new MusicEnvelope(maxLightsFor(this.view.navigator?.userAgent)); this.alphas = [1, 0, 0];
+    this.activity = new MusicActivity(); this.intensity = .72;
+    this.frequencySamples = new Uint8Array(1024);
     this.distance = 0; this.rms = 0; this.samples = new Float32Array(2048);
     this.frameId = null; this.last = null; this.sampleAt = 0; this.visibilityAt = 0;
     this.destroyed = false; this.active = false;
@@ -160,7 +184,7 @@ export class TravelingWireframe {
     svg.setAttribute('hidden', '');
     const single = host.matches('.task-button');
     const lights = Array.from({ length: single ? 1 : this.envelope.maxLights }, (_, index) => {
-      const size = (LIGHT_SETTINGS.radius + LIGHT_SETTINGS.trail + 4) * 2;
+      const size = (28 + 20 + 4) * 2;
       const sprite = this.document.createElement('div'); sprite.className = 'wireframe-light-sprite';
       sprite.style.width = `${size}px`; sprite.style.height = `${size}px`;
       const drawing = element(this.document, 'svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}`, focusable: 'false' });
@@ -242,7 +266,7 @@ export class TravelingWireframe {
 
   sync() {
     this.active = !this.destroyed && !this.document.hidden && !this.media.matches && this.root.dataset.effects === 'on' && this.root.dataset.stabilized !== 'true';
-    if (!this.active) { this.envelope.reset(); this.alphas = [1, 0, 0]; this.rms = 0; }
+    if (!this.active) { this.activity?.reset(); this.intensity = .72; this.envelope.reset(); this.alphas = [1, 0, 0]; this.rms = 0; }
     this.refreshVisibility();
   }
 
@@ -261,19 +285,46 @@ export class TravelingWireframe {
       const player = this.readPlayer();
       const size = player?.analyser?.fftSize || 2048;
       if (this.samples.length !== size) this.samples = new Float32Array(size);
-      this.rms = readMusicRms(player, this.samples); this.sampleAt = now + LIGHT_SETTINGS.sampleMs;
+      this.rms = readMusicRms(player, this.samples);
+      const bands = [0, 0, 0];
+      if (this.rms >= .0015 && player?.analyser?.getByteFrequencyData) {
+        const length = player.analyser.frequencyBinCount || size / 2;
+        if (this.frequencySamples.length !== length) this.frequencySamples = new Uint8Array(length);
+        try {
+          player.analyser.getByteFrequencyData(this.frequencySamples);
+          const hz = (player.audioContext.sampleRate || 48000) / size;
+          for (const [i, low, high] of [[0, 20, 250], [1, 250, 2000], [2, 2000, 10000]]) {
+            const first = Math.max(0, Math.floor(low / hz)), last = Math.min(length, Math.ceil(high / hz));
+            for (let bin = first; bin < last; bin++) bands[i] += this.frequencySamples[bin] / 255;
+            bands[i] /= Math.max(1, last - first);
+          }
+        } catch {} // Analysis failure must never affect playback.
+      }
+      this.activity?.update(this.rms, bands, LIGHT_SETTINGS.sampleMs / 1000);
+      this.sampleAt = now + LIGHT_SETTINGS.sampleMs;
     }
-    this.envelope.update(this.rms, dt);
+    const tier = this.activity?.tier || 0;
+    const visual = REACTIVE_STYLES[tier];
+    // Existing point caps remain: quiet one, music two, peaks three (WebKit two).
+    const targetRms = tier === 2 ? .35 : tier === 1 ? .18 : 0;
+    this.envelope.update(targetRms, dt);
     for (let i = 0; i < 3; i++) this.alphas[i] += ((i < this.envelope.count ? 1 : 0) - this.alphas[i]) * (1 - Math.exp(-dt / .45));
-    const brightness = .72 + this.envelope.level * .18;
+    this.intensity = (this.intensity ?? .72) + (visual.brightness - (this.intensity ?? .72)) * (1 - Math.exp(-dt / .4));
+    const brightness = this.intensity;
     for (const record of this.records.values()) {
       if (!record.visible) continue;
       record.lights.forEach((light, i) => {
         const opacity = (this.alphas[i] * brightness).toFixed(4);
         if (light.sprite.style.opacity !== opacity) light.sprite.style.opacity = opacity;
         if (this.alphas[i] < .002) return;
+        if (light.tier !== tier) {
+          light.gradient.setAttribute('r', visual.radius);
+          light.halo.style.opacity = String(visual.halo);
+          light.halo.style.strokeWidth = String(visual.width);
+          light.tier = tier;
+        }
         const at = this.distance + record.seed;
-        const head = travelPoint(record.path, at, i), tail = travelPoint(record.path, at - LIGHT_SETTINGS.trail, i);
+        const head = travelPoint(record.path, at, i), tail = travelPoint(record.path, at - visual.trail, i);
         const half = light.size / 2;
         light.sprite.style.transform = `translate3d(${(head.x - half).toFixed(3)}px, ${(head.y - half).toFixed(3)}px, 0)`;
         const cx = (tail.x - head.x + half).toFixed(3), cy = (tail.y - head.y + half).toFixed(3);
@@ -307,7 +358,7 @@ export async function installWireframeLights(desktop, manager, options) {
   const document = desktop.ownerDocument;
   if (!stylesheets.has(document)) {
     const link = document.createElement('link'); link.rel = 'stylesheet';
-    link.href = new URL('../wireframe-lights.css?v=wireframe-correction-2', import.meta.url).href;
+    link.href = new URL('../wireframe-lights.css?v=reactive-tiers-1', import.meta.url).href;
     link.setAttribute('data-wireframe-light-style', '');
     const ready = new Promise((resolve, reject) => {
       link.addEventListener('load', resolve, { once: true });

@@ -11,6 +11,7 @@ import {
   installWireframeLights,
   localBorderPath,
   maxLightsFor,
+  MusicActivity, REACTIVE_STYLES,
 } from '../js/wireframe-lights.js';
 
 const near = (actual, expected, epsilon = 1e-6) => {
@@ -436,4 +437,19 @@ test('detached window lights follow viewport geometry without moving the real wi
   TravelingWireframe.prototype.positionWindow.call({},record);
   assert.deepEqual(record.svg.style,{left:'46px',top:'71px',width:'320px',height:'180px'});
   assert.equal(host.clientWidth,320);
+});
+
+
+test('three visual tiers distinguish silence, steady music, relative builds and band activity', () => {
+ const a = new MusicActivity();
+ assert.equal(a.update(0,[0,0,0],.08),0);
+ assert.equal(a.update(.04,[.2,.2,.2],.08),1);
+ for(let i=0;i<40;i++)a.update(.04,[.2,.2,.2],.08);
+ assert.equal(a.update(.08,[.22,.22,.22],.08),2);
+ for(let i=0;i<60;i++)a.update(.04,[.2,.2,.2],.08);
+ assert.equal(a.tier,1);
+ assert.equal(a.update(.04,[.5,.5,.5],.08),2);
+ assert.equal(a.update(0,[0,0,0],.08),0);
+ assert.deepEqual(REACTIVE_STYLES[0],{brightness:.72,radius:20,trail:12,halo:.24,width:3.5});
+ assert.ok(REACTIVE_STYLES[2].halo>REACTIVE_STYLES[1].halo*1.5);
 });
