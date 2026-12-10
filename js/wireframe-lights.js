@@ -1,3 +1,5 @@
+import { SongLightProfiles, profileVisual } from "./song-light-profiles.js?v=song-profiles-1";
+
 // Decorative only. The existing player owns every audio node and playback call.
 export const LIGHT_SETTINGS = Object.freeze({
   speed: 30, radius: 20, trail: 12, sampleMs: 80,
@@ -143,6 +145,7 @@ export class TravelingWireframe {
     this.root = this.document.documentElement; this.records = new Map();
     this.envelope = new MusicEnvelope(maxLightsFor(this.view.navigator?.userAgent)); this.alphas = [1, 0, 0];
     this.activity = new MusicActivity(); this.intensity = .72;
+    this.profiles = new SongLightProfiles(); this.profileState = null; this.profileAppearance = null;
     this.frequencySamples = new Uint8Array(1024);
     this.distance = 0; this.rms = 0; this.samples = new Float32Array(2048);
     this.frameId = null; this.last = null; this.sampleAt = 0; this.visibilityAt = 0;
@@ -266,7 +269,7 @@ export class TravelingWireframe {
 
   sync() {
     this.active = !this.destroyed && !this.document.hidden && !this.media.matches && this.root.dataset.effects === 'on' && this.root.dataset.stabilized !== 'true';
-    if (!this.active) { this.activity?.reset(); this.intensity = .72; this.envelope.reset(); this.alphas = [1, 0, 0]; this.rms = 0; }
+    if (!this.active) { this.profiles?.reset(); this.profileState = null; this.profileAppearance = null; this.activity?.reset(); this.intensity = .72; this.envelope.reset(); this.alphas = [1, 0, 0]; this.rms = 0; }
     this.refreshVisibility();
   }
 
@@ -301,27 +304,31 @@ export class TravelingWireframe {
         } catch {} // Analysis failure must never affect playback.
       }
       this.activity?.update(this.rms, bands, LIGHT_SETTINGS.sampleMs / 1000);
+      this.profileState = this.profiles?.sample(player, this.frequencySamples, this.rms, LIGHT_SETTINGS.sampleMs / 1000) || null;
+      this.profileAppearance = this.profileState ? profileVisual(this.profileState, REACTIVE_STYLES) : null;
       this.sampleAt = now + LIGHT_SETTINGS.sampleMs;
     }
-    const tier = this.activity?.tier || 0;
-    const visual = REACTIVE_STYLES[tier];
+    const tier = this.profileState ? this.profileState.intensity >= .72 ? 2 : this.profileState.intensity > .02 ? 1 : 0 : this.activity?.tier || 0;
+    const visual = this.profileAppearance || REACTIVE_STYLES[tier];
     // Existing point caps remain: quiet one, music two, peaks three (WebKit two).
-    const targetRms = tier === 2 ? .35 : tier === 1 ? .18 : 0;
+    const targetRms = this.profileState ? this.profileState.intensity * .35 : tier === 2 ? .35 : tier === 1 ? .18 : 0;
     this.envelope.update(targetRms, dt);
     for (let i = 0; i < 3; i++) this.alphas[i] += ((i < this.envelope.count ? 1 : 0) - this.alphas[i]) * (1 - Math.exp(-dt / .45));
     this.intensity = (this.intensity ?? .72) + (visual.brightness - (this.intensity ?? .72)) * (1 - Math.exp(-dt / .4));
     const brightness = this.intensity;
+    const visualKey = `${visual.radius}/${visual.halo}/${visual.width}/${!!this.profileState}`;
     for (const record of this.records.values()) {
       if (!record.visible) continue;
       record.lights.forEach((light, i) => {
         const opacity = (this.alphas[i] * brightness).toFixed(4);
         if (light.sprite.style.opacity !== opacity) light.sprite.style.opacity = opacity;
         if (this.alphas[i] < .002) return;
-        if (light.tier !== tier) {
+        if (light.visualKey !== visualKey) {
           light.gradient.setAttribute('r', visual.radius);
           light.halo.style.opacity = String(visual.halo);
           light.halo.style.strokeWidth = String(visual.width);
-          light.tier = tier;
+          light.halo.style.transition = this.profileState ? 'opacity .12s ease-out, stroke-width .12s ease-out' : '';
+          light.tier = tier; light.visualKey = visualKey;
         }
         const at = this.distance + record.seed;
         const head = travelPoint(record.path, at, i), tail = travelPoint(record.path, at - visual.trail, i);
@@ -339,7 +346,7 @@ export class TravelingWireframe {
   }
 
   destroy() {
-    this.destroyed = true; this.stop();
+    this.destroyed = true; this.stop(); this.profiles?.destroy();
     this.resizeObserver.disconnect(); this.hostObserver.disconnect(); this.rootObserver.disconnect();
     for (const name of ['windowopened', 'windowclosed', 'windowminimized']) this.desktop.removeEventListener(name, this.onWindow);
     this.view.removeEventListener?.('scroll', this.onViewport, true);
@@ -358,7 +365,7 @@ export async function installWireframeLights(desktop, manager, options) {
   const document = desktop.ownerDocument;
   if (!stylesheets.has(document)) {
     const link = document.createElement('link'); link.rel = 'stylesheet';
-    link.href = new URL('../wireframe-lights.css?v=stage3-boost-1', import.meta.url).href;
+    link.href = new URL('../wireframe-lights.css?v=song-profiles-1', import.meta.url).href;
     link.setAttribute('data-wireframe-light-style', '');
     const ready = new Promise((resolve, reject) => {
       link.addEventListener('load', resolve, { once: true });
