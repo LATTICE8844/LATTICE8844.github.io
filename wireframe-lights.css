@@ -36,3 +36,10 @@ html[data-stabilized="true"] .wireframe-light-overlay,
 @media (prefers-reduced-motion: reduce) {
   .wireframe-light-overlay { display: none !important; }
 }
+
+/* Only the existing point tiles float above window stacking contexts. */
+.wireframe-light-overlay.wireframe-light-floating {
+  position: fixed;
+  inset: auto;
+  z-index: 100002;
+}

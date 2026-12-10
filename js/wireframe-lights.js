@@ -128,10 +128,13 @@ export class TravelingWireframe {
       for (const entry of entries) { const record = this.records.get(entry.target); if (record) this.resize(record); }
       this.refreshVisibility();
     });
-    this.hostObserver = new this.view.MutationObserver(() => this.refreshVisibility());
+    this.hostObserver = new this.view.MutationObserver(() => { this.positionWindows(); this.refreshVisibility(); });
     this.rootObserver = new this.view.MutationObserver(() => this.sync());
     this.rootObserver.observe(this.root, { attributes: true, attributeFilter: ['data-effects', 'data-stabilized'] });
     this.onChange = () => this.sync();
+    this.onViewport = () => this.positionWindows();
+    this.view.addEventListener?.('scroll', this.onViewport, true);
+    this.view.addEventListener?.('resize', this.onViewport);
     this.onWindow = () => { this.collect(); this.refreshVisibility(); };
     for (const name of ['windowopened', 'windowclosed', 'windowminimized']) desktop.addEventListener(name, this.onWindow);
     this.document.addEventListener('visibilitychange', this.onChange);
@@ -145,6 +148,7 @@ export class TravelingWireframe {
       const host = win.el;
       if (host.matches('.net-slide-window') || host.querySelector('.lattice-net-content, iframe')) continue;
       this.attach(host);
+      if (win.task) this.attach(win.task);
     }
   }
 
@@ -154,7 +158,8 @@ export class TravelingWireframe {
     const svg = this.document.createElement('div');
     svg.className = 'wireframe-light-overlay'; svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('hidden', '');
-    const lights = Array.from({ length: this.envelope.maxLights }, (_, index) => {
+    const single = host.matches('.task-button');
+    const lights = Array.from({ length: single ? 1 : this.envelope.maxLights }, (_, index) => {
       const size = (LIGHT_SETTINGS.radius + LIGHT_SETTINGS.trail + 4) * 2;
       const sprite = this.document.createElement('div'); sprite.className = 'wireframe-light-sprite';
       sprite.style.width = `${size}px`; sprite.style.height = `${size}px`;
@@ -173,10 +178,15 @@ export class TravelingWireframe {
       group.append(halo, core); drawing.append(group); svg.append(sprite);
       return { group, gradient, halo, core, sprite, drawing, size };
     });
-    host.append(svg);
-    const onScroll = () => { svg.style.transform = `translate(${host.scrollLeft}px, ${host.scrollTop}px)`; };
+    const floating = host.matches('.app-window');
+    if (floating) {
+      svg.classList.add('wireframe-light-floating');
+      svg.style.setProperty('--wireframe-light-orange', this.view.getComputedStyle(host).getPropertyValue('--wireframe-light-orange'));
+    }
+    (floating ? this.document.body : host).append(svg);
+    const onScroll = () => { if (!floating) svg.style.transform = `translate(${host.scrollLeft}px, ${host.scrollTop}px)`; };
     host.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    const record = { host, svg, lights, onScroll, path: makeBorderPath(0, 0), visible: false, seed: (sequence * 61) % 499 };
+    const record = { host, svg, lights, floating, single, onScroll, path: makeBorderPath(0, 0), visible: false, seed: (sequence * 61) % 499 };
     this.records.set(host, record); this.resize(record);
     this.resizeObserver.observe(host);
     this.hostObserver.observe(host, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
@@ -187,13 +197,29 @@ export class TravelingWireframe {
     const sides = ['Top', 'Right', 'Bottom', 'Left'].map(side => parseFloat(style[`border${side}Width`]) > 0 && style[`border${side}Style`] !== 'none');
     const width = record.host.clientWidth, height = record.host.clientHeight;
     record.path = makeBorderPath(Math.max(0, width - 1), Math.max(0, height - 1), sides);
+    this.positionWindow(record);
+  }
+
+  positionWindow(record) {
+    if (!record.floating) return;
+    const r = record.host.getBoundingClientRect();
+    record.svg.style.left = `${r.left + record.host.clientLeft}px`;
+    record.svg.style.top = `${r.top + record.host.clientTop}px`;
+    record.svg.style.width = `${record.host.clientWidth}px`;
+    record.svg.style.height = `${record.host.clientHeight}px`;
+  }
+
+  positionWindows() {
+    for (const record of this.records.values()) this.positionWindow(record);
   }
 
   exposed(host) {
     if (!host.isConnected || host.hidden || host.closest('[hidden]')) return false;
+    if (host.matches('.task-button') && !host.classList.contains('is-minimized')) return false;
     const r = host.getBoundingClientRect(), w = this.view.innerWidth, h = this.view.innerHeight;
     if (!r.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= w || r.top >= h) return false;
-    if (!this.document.elementFromPoint) return true;
+    // Covered ordinary windows still contribute their orange traces.
+    if (host.matches('.app-window') || !this.document.elementFromPoint) return true;
     const points = [[.5, .5], [.5, .01], [.99, .5], [.5, .99], [.01, .5]];
     return points.some(([x, y]) => {
       const px = r.left + clamp(r.width * x, 2, Math.max(2, r.width - 2));
@@ -262,6 +288,8 @@ export class TravelingWireframe {
     this.destroyed = true; this.stop();
     this.resizeObserver.disconnect(); this.hostObserver.disconnect(); this.rootObserver.disconnect();
     for (const name of ['windowopened', 'windowclosed', 'windowminimized']) this.desktop.removeEventListener(name, this.onWindow);
+    this.view.removeEventListener?.('scroll', this.onViewport, true);
+    this.view.removeEventListener?.('resize', this.onViewport);
     this.document.removeEventListener('visibilitychange', this.onChange); this.media.removeEventListener?.('change', this.onChange);
     for (const record of this.records.values()) {
       record.host.removeEventListener('scroll', record.onScroll);
