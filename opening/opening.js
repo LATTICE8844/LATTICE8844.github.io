@@ -1,5 +1,5 @@
 import { openingSettings } from "./settings.js";
-import { OpeningSequence, preloadFrames } from "./sequence.js";
+import { OpeningSequence, preloadFrames } from "./sequence.js?v=reliable-start-1";
 
 const stage = document.querySelector(".opening-stage");
 const status = document.querySelector(".opening-load-status");
@@ -18,7 +18,7 @@ export const openingReady = (async () => {
   sequence.start();
   window.latticeOpening = sequence;
   window.addEventListener("pagehide", () => sequence.stop());
-  window.addEventListener("pageshow", event => { if (event.persisted) sequence.start(); });
+  window.addEventListener("pageshow", () => { if (!sequence.running) sequence.start(); });
   return sequence;
 })().catch(error => {
   stage.dataset.phase = "asset-error";

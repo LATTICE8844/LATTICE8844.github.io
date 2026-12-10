@@ -36,7 +36,9 @@ function trimAtDeparture(field, positions, path) {
   return path;
 }
 
-export function createSnakeField(rect, viewport, cell, random = Math.random, padding = 0) {
+export function createSnakeField(rect, viewport, cell, random = Math.random, padding = 0, {
+  pattern = null, durationScale = 1, extraDurationMs = 0,
+} = {}) {
   const field = { origin: { x: rect.x, y: rect.y }, viewport: { ...viewport }, cell, padding, snakes: [] };
   const columns = Math.ceil(rect.width / cell), rows = Math.ceil(rect.height / cell);
   const scan = [];
@@ -56,8 +58,9 @@ export function createSnakeField(rect, viewport, cell, random = Math.random, pad
       ? { x: head.x - positions[1].x, y: head.y - positions[1].y }
       : pick(DIRECTIONS, random);
     const path = [];
-    const wandering = random() < .65 ? 2 + Math.floor(random() * 4) : 0;
-    const legLength = Math.max(2, Math.floor(Math.min(viewport.width, viewport.height) / cell / 8));
+    let wandering = random() < .65 ? 2 + Math.floor(random() * 4) : 0;
+    if (pattern === 2) wandering = Math.max(3, wandering);
+    const legLength = Math.max(2, Math.floor(Math.min(viewport.width, viewport.height) / cell / (pattern === 2 ? 4 : 8)));
     for (let leg = 0; leg < wandering; leg++) {
       const options = DIRECTIONS.filter(candidate => !opposite(candidate, direction)
         && (leg === 0 || !same(candidate, direction))
@@ -71,10 +74,21 @@ export function createSnakeField(rect, viewport, cell, random = Math.random, pad
         head = next; path.push(head);
       }
     }
-    const departure = pick(DIRECTIONS.filter(candidate => !opposite(candidate, direction)), random);
+    // Alternating horizontal exits, vertical exits, then longer turning paths
+    // with exits in all four directions. The shared/default encounter is intact.
+    const index = field.snakes.length;
+    const departure = pattern === 0 ? DIRECTIONS[index % 2 * 2]
+      : pattern === 1 ? DIRECTIONS[1 + index % 2 * 2]
+      : pattern === 2 ? DIRECTIONS[index % 4]
+      : pick(DIRECTIONS.filter(candidate => !opposite(candidate, direction)), random);
+    if (opposite(departure, direction)) {
+      const turns = [{ x: -direction.y, y: direction.x }, { x: direction.y, y: -direction.x }];
+      head = plus(head, turns.find(turn => !cellOutside(field, plus(head, turn))) || turns[0]);
+      path.push(head);
+    }
     path.push(...exitPath(field, head, departure, tiles.length));
     const straggler = field.snakes.length % 5 === 0;
-    const deadline = straggler ? 4000 + random() * 800 : 2050 + random() * 750;
+    const deadline = (straggler ? 4000 + random() * 800 : 2050 + random() * 750) * durationScale + extraDurationMs;
     const departurePath = trimAtDeparture(field, positions, path);
     field.snakes.push({ tiles, positions, path: departurePath, departure, deadline, cursor: 0, startAt: 0,
       stepMs: deadline / Math.max(1, departurePath.length - 1), finished: false });
@@ -213,6 +227,7 @@ export function paintCreatureWindow(element) {
 
 export function startSnakeDismissal(element, {
   onComplete, zIndex, random = Math.random,
+  pattern = null, durationScale = 1, extraDurationMs = 0,
   render = paintCreatureWindow,
   requestFrame = callback => globalThis.requestAnimationFrame(callback),
   cancelFrame = id => globalThis.cancelAnimationFrame(id),
@@ -227,9 +242,11 @@ export function startSnakeDismissal(element, {
   canvas.className = "system-admin-snakes";
   canvas.setAttribute("aria-hidden", "true");
   canvas.setAttribute("inert", "");
+  if (pattern !== null) canvas.dataset.snakePattern = String(pattern);
   canvas.style.zIndex = String(zIndex);
   const viewport = () => ({ width: view.innerWidth, height: view.innerHeight });
-  const field = createSnakeField(snapshot.rect, viewport(), snapshot.cell, random, (snapshot.edgeWidth || 0) / 2);
+  const field = createSnakeField(snapshot.rect, viewport(), snapshot.cell, random, (snapshot.edgeWidth || 0) / 2,
+    { pattern, durationScale, extraDurationMs });
   const started = now();
   let frame = null, done = false;
   function size() {
