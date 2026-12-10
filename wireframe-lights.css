@@ -29,7 +29,7 @@
   stroke-linejoin: miter;
 }
 .wireframe-light-core { stroke-width: 1.4; }
-.wireframe-light-halo { stroke-width: 3.5; opacity: .24; }
+.wireframe-light-halo { stroke-width: 3.5; opacity: .24; transition: opacity .45s ease, stroke-width .45s ease; }
 html:not([data-effects="on"]) .wireframe-light-overlay,
 html[data-stabilized="true"] .wireframe-light-overlay,
 .wireframe-light-overlay[hidden] { display: none; }
