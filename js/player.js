@@ -82,7 +82,7 @@ export class AudioPlayer {
       .querySelectorAll("[data-track]")
       .forEach((button) =>
         button.addEventListener("click", () =>
-          this.selectTrack(Number(button.dataset.track)),
+          this.selectTrack(Number(button.dataset.track), { autoplay: true }),
         ),
       );
     this.seekInput.addEventListener("input", () =>
@@ -159,10 +159,11 @@ export class AudioPlayer {
     }).catch(() => {});
   }
 
-  async selectTrack(index) {
+  async selectTrack(index, { autoplay = false } = {}) {
     if (!this.tracks[index]) return;
     if (index >= TRACKS.length && !this.tracks[index].src) return;
     this.warning?.close();
+    if (autoplay) this.autoAdvanceToken++;
     const request = ++this.requestId;
     this.audio.pause();
     this.index = index;
@@ -222,6 +223,8 @@ export class AudioPlayer {
     this.audio.src = source;
     this.audio.load();
     originalWavSource.activate(track);
+    // Start inside the track-button gesture, before waiting for waveform data.
+    if (autoplay) void this.play();
     this.text("[data-message]", "reading audio file…");
     try {
       const waveformSrc = source !== track.src ? track.originalWaveformSrc : track.waveformSrc;
@@ -314,18 +317,20 @@ export class AudioPlayer {
     section.setAttribute("aria-label", "Bonus tracks 8 through 12");
     section.innerHTML = `<div class="playlist-heading"><span>BONUS TRACKS</span><span>08—12</span></div><div class="track-selectors" aria-label="Select a bonus track">${BONUS_TRACKS.map((track, i) => `<button class="track-selector" data-track="${first + i}" aria-label="Select track ${track.id}${track.src ? ", available" : ", not yet available"}" aria-pressed="false" aria-disabled="${!track.src}" title="Track ${track.id}${track.src ? " — available" : " — not yet available"}">${String(track.id).padStart(2, "0")}</button>`).join("")}</div>`;
     section.querySelectorAll("[data-track]").forEach((button) =>
-      button.addEventListener("click", () => this.selectTrack(Number(button.dataset.track))),
+      button.addEventListener("click", () => this.selectTrack(Number(button.dataset.track), { autoplay: true })),
     );
     this.$(".player-status-line").after(section);
   }
 
   async play() {
     if (!this.tracks[this.index].src) return;
+    const request = this.requestId;
     try {
       this.ensureAudioGraph();
       // Invoke both in the Play gesture so mobile autoplay policies are respected.
       await Promise.all([this.audioContext.resume(), this.audio.play()]);
     } catch (error) {
+      if (request !== this.requestId) return;
       this.audio.pause();
       this.setState("error");
       this.text(
@@ -360,6 +365,20 @@ export class AudioPlayer {
     this.audioSource = source;
     this.analyser = analyser;
     this.waveform.setAnalyser(analyser);
+    // Native presentation audio has no AudioContext to become interrupted.
+    // Recover only an active music graph; never restart user-paused media.
+    const recover = () => {
+      try {
+        const session = globalThis.navigator?.audioSession;
+        if (session && session.type !== "playback") session.type = "playback";
+      } catch {}
+      if (this.audio.paused || this.audio.ended) return;
+      if (context.state === "interrupted" || context.state === "suspended")
+        void context.resume().catch(() => {});
+    };
+    context.addEventListener?.("statechange", recover);
+    this.container?.ownerDocument?.addEventListener("visibilitychange", recover);
+    recover();
   }
   pause() {
     this.autoAdvanceToken++; originalWavSource.cancelWarm();
