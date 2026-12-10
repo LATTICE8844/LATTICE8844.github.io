@@ -1,3 +1,4 @@
+import { installLayerPlaceholders } from './layer-placeholders.js';
 import { APPS } from "./content.js";
 import { WindowManager } from "./windows.js";
 import { AudioPlayer } from "./player.js";
@@ -53,6 +54,7 @@ export const secondPresentation = installNoahPresentation(desktop, manager);
 export const calendarPresentation = installCalendarPresentation(desktop, manager);
 export const layer004Presentation = installLayer004Presentation(desktop, manager);
 export const layer001Presentation = installLayer001Presentation(desktop, manager);
+installLayerPlaceholders(desktop, manager);
 positionLegacyLink(desktop, files.icon);
 installLegacyEncounter(desktop, manager);
 const systemWhispers = installSystemWhispers(desktop, manager);
