@@ -1,0 +1,34 @@
+{
+  "id": "d32ced149",
+  "status": "ready",
+  "hostnames": [
+    {
+      "hostname": "earlier-sphinx-756556.framer.app",
+      "type": "default",
+      "isPrimary": true,
+      "isPublished": true,
+      "deploymentId": "d32ced149"
+    },
+    {
+      "hostname": "earlier-sphinx-756556-d32ced149.framer.app",
+      "type": "version",
+      "isPrimary": false,
+      "isPublished": true,
+      "deploymentId": "d32ced149"
+    }
+  ],
+  "publishInfo": {
+    "production": {
+      "deploymentTime": 1796994353954,
+      "optimizationStatus": "optimized",
+      "url": "https://earlier-sphinx-756556.framer.app",
+      "currentPageUrl": "https://earlier-sphinx-756556.framer.app/"
+    },
+    "staging": {
+      "deploymentTime": 1796994353954,
+      "optimizationStatus": "optimized",
+      "url": "https://earlier-sphinx-756556.framer.app",
+      "currentPageUrl": "https://earlier-sphinx-756556.framer.app/"
+    }
+  }
+}
