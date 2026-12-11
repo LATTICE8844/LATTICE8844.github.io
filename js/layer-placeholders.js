@@ -3,7 +3,7 @@ import { startSnakeDismissal } from "./admin-snakes.js?v=snake-variants-1";
 // Only missing layers; Canaan/Noah and existing 001/004/006 remain untouched.
 export function installLayerPlaceholders(desktop, manager) {
   const id = 'layer-restoration';
-  const missing = [[0,'N'],[2,'II'],[3,'III'],[5,'V'],[7,'VII'],[8,'VIII'],[9,'IX']];
+  const missing = [[0,'N'],[2,'II'],[3,'III'],[5,'V'],[7,'VII'],[8,'VIII']];
   // Same 48x64 silhouette and squared two-pixel linework as FILES artwork.
   const glyphs = {
     I:['111','010','010','010','010','010','010','010','010','010','111'],
