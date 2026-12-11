@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "id": "KDWX91tIUmwW90ehku",
+      "before": false,
+      "after": true,
+      "role": "Existing custom phone player"
+    },
+    {
+      "id": "KDWX91tIUuzhIFRyx0",
+      "before": true,
+      "after": false,
+      "role": "Obsolete phone Bunny iframe wrapper"
+    }
+  ],
+  "playerCodeChanged": false,
+  "playerControlsChanged": false,
+  "desktopLayoutChanged": false,
+  "reason": "Use the original live site's existing custom player on phones; hide only the unused Bunny wrapper to avoid its 400px layout gap"
+}
