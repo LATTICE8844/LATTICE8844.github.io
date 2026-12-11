@@ -1,4 +1,4 @@
-import { installLayerPlaceholders } from './layer-placeholders.js?v=snake-variants-1';
+import { installLayerPlaceholders } from './layer-placeholders.js?v=layer009-1';
 import { APPS } from "./content.js";
 import { WindowManager } from "./windows.js";
 import { AudioPlayer } from "./player.js";
@@ -8,6 +8,7 @@ import { installNoahPresentation } from "./noah-presentation.js";
 import { installCalendarPresentation } from "./calendar-presentation.js";
 import { installLayer004Presentation } from "./layer004-presentation.js";
 import { installLayer001Presentation } from "./layer001-presentation.js";
+import { installLayer009Presentation } from "./layer009-presentation.js";
 import { positionLegacyLink } from "./legacy-site.js";
 import { installLegacyEncounter } from "./legacy-encounter.js";
 import { installSystemWhispers } from "./system-whispers.js";
@@ -54,6 +55,7 @@ export const secondPresentation = installNoahPresentation(desktop, manager);
 export const calendarPresentation = installCalendarPresentation(desktop, manager);
 export const layer004Presentation = installLayer004Presentation(desktop, manager);
 export const layer001Presentation = installLayer001Presentation(desktop, manager);
+export const layer009Presentation = installLayer009Presentation(desktop, manager);
 installLayerPlaceholders(desktop, manager);
 positionLegacyLink(desktop, files.icon);
 installLegacyEncounter(desktop, manager);
@@ -94,7 +96,7 @@ const immersionReady = import("./immersion.js")
 
 // Start standby downloads after normal desktop initialization preserves window stacking.
 immersionReady.then(() => {
-  for (const utility of [files, secondPresentation, calendarPresentation, layer004Presentation, layer001Presentation]) utility.prepare();
+  for (const utility of [files, secondPresentation, calendarPresentation, layer004Presentation, layer001Presentation, layer009Presentation]) utility.prepare();
 });
 
 // Optional decoration reads the already-created music analyser; it never starts audio.

@@ -1,0 +1,74 @@
+{
+  "prototype/lattice-net-layer009/connection.js": {
+    "bytes": 7657,
+    "sha256": "03daeb9010fbe010a3a579e19fd642e1bd8e4389dc54d264713c467e32985165"
+  },
+  "prototype/lattice-net-layer009/index.html": {
+    "bytes": 2346,
+    "sha256": "dfdf77a9ace8857aa632d352053d9e5c4d55c49eef9d77bfeb57e3052c893030"
+  },
+  "prototype/lattice-net-layer009/transcript.json": {
+    "bytes": 1265646,
+    "sha256": "1f0bc47b643bf1c0c8df08e679c5be33059aeffb1111a59fc3429c7a33312215"
+  },
+  "prototype/lattice-net-layer009/connection.css": {
+    "bytes": 2587,
+    "sha256": "843170bdfcbcf2c8837b997dc9b03f557195df4717e4b3722e013070c778e977"
+  },
+  "prototype/lattice-net-layer009/terminal.js": {
+    "bytes": 9195,
+    "sha256": "716735fba4bca6872291127673b88d9c230212acbc290fc9983e7bdbb01f63f0"
+  },
+  "prototype/lattice-net-layer009/style.css": {
+    "bytes": 3107,
+    "sha256": "17aad45898b31fb4c894092094f3ab109f02d9b63913a74cbc3135cbf6ca0fe5"
+  },
+  "prototype/lattice-net-layer009/media/slide-08.gif": {
+    "bytes": 764782,
+    "sha256": "6d373ab758ec9c6fa7e031ff3c4a89433abf31cf3e2e524243fbe5adb6bfe42d"
+  },
+  "prototype/lattice-net-layer009/media/Diane_placeholder.png": {
+    "bytes": 3174,
+    "sha256": "7b8f7272dca7222f2832908fee0695cd2ff59c5fde898862d3eb09ae624ccb62"
+  },
+  "prototype/lattice-net-layer009/media/slide-03.png": {
+    "bytes": 1677334,
+    "sha256": "6b5e2ae7bde1a7d681d9fe7ef98b4632ae6d2bf5341f7b1481d22143d69134d0"
+  },
+  "prototype/lattice-net-layer009/media/slide-02.png": {
+    "bytes": 1987426,
+    "sha256": "3b7ee1f2cd47c8949d4aece283fe2fa38a113084c6b1e306caf165ba0548869f"
+  },
+  "prototype/lattice-net-layer009/media/slide-07.png": {
+    "bytes": 1865805,
+    "sha256": "8a0bff48426b2aec590e1d9858e92c6d8b372ae5b12c6c421926ca0d0ffb66fe"
+  },
+  "prototype/lattice-net-layer009/media/Layer_009_Cosmic_Censorship.m4a": {
+    "bytes": 26157431,
+    "sha256": "3a7bb78e6df90649fc4242ed1d16840a9feaf5ed0942d33efc2bce5da75260dd"
+  },
+  "prototype/lattice-net-layer009/media/creature-loop.gif": {
+    "bytes": 500178,
+    "sha256": "52b3b31366ad85557be6c1b0dac5dbe03f17bdaf23e1d3b9949c615162c8bf53"
+  },
+  "prototype/lattice-net-layer009/media/slide-08.png": {
+    "bytes": 1708647,
+    "sha256": "5cd6e79b4fa2e7198abb64ea95e4e00572d91270a6307c44a68bb2115be1c38c"
+  },
+  "prototype/lattice-net-layer009/media/slide-01.png": {
+    "bytes": 1681890,
+    "sha256": "4893a66e2fa3c50d854a3957d7b1d37b8eb1dd0b73c56fd361d6b88e84b9c384"
+  },
+  "prototype/lattice-net-layer009/media/slide-06.png": {
+    "bytes": 1524094,
+    "sha256": "b317759ee76eb3a11768d663866817507401c24147c228b64edfa22207590738"
+  },
+  "prototype/lattice-net-layer009/media/slide-05.png": {
+    "bytes": 1904965,
+    "sha256": "c5d9e02af8f30154aa9df6acb55373b49c9039fc5297003bc4d55eb75dd9d441"
+  },
+  "prototype/lattice-net-layer009/media/slide-04.png": {
+    "bytes": 1580213,
+    "sha256": "dae14462dd054c39aaa8b8f56524e6851080a999f20d02979a9d56a3b1afad66"
+  }
+}

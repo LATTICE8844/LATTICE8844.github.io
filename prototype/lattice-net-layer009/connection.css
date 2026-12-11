@@ -1,0 +1,36 @@
+.net-managed .net-shell > .window-titlebar { display: none; }
+.net-connect {
+ position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%,-50%);
+ z-index: 2; width: min(92%,28em); padding: .8em; border: thin solid var(--faint);
+ background: var(--panel); color: #e8e8e2; text-align: center; font-size: .85rem;
+}
+.net-connect-track { position: relative; height: 3.2em; margin-block-start: .7em; border: thin solid currentColor; }
+.net-connect-label { position: absolute; inset: 0; display: grid; place-items: center; padding-inline-start: 2.8em; animation: blink 2.4s steps(1) infinite; }
+.net-connect-heart { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 3.2em; height: 100%; display: grid; place-items: center; background: var(--panel); cursor: grab; touch-action: none; }
+.net-connect-heart:active { cursor: grabbing; }
+.net-connect-heart:focus-visible { outline: thin solid currentColor; outline-offset: .2em; }
+.net-connect-heart svg { width: 2.8em; height: 2.8em; fill: var(--panel); stroke: currentColor; stroke-width: 1.5; shape-rendering: crispEdges; }
+.net-connect-destination { position: absolute; inset-block: .2em; inset-inline-end: .2em; width: 2.8em; opacity: .4; background: repeating-conic-gradient(currentColor 0% 25%,transparent 0% 50%) 0 0/.3em .3em; }
+@media(prefers-reduced-motion:reduce) { .net-connect-label { animation: none; } }
+
+/* Preconnection and connected views retain one mounted iframe/audio element. */
+.net-log-frame { display: contents; }
+.net-normal { overflow-y: auto; }
+.net-normal .net-shell { min-height: var(--net-shell-min, 0); }
+.net-normal .net-portrait { width: var(--net-face-width, 100%); margin-inline: auto; }
+.net-normal .net-portrait img,
+.net-normal .net-missing svg {
+ width: var(--net-canvas-width, 100%);
+ position: absolute; left: calc((100% - var(--net-canvas-width, 100%)) / 2);
+}
+.net-normal .net-peers figcaption { text-align: center; }
+.net-normal .net-log-frame {
+ display: flex; flex-direction: column; flex: 1; min-height: var(--net-log-min, 0); font-size: var(--net-log-font, inherit);
+ margin: 0 1em; border-block: thin solid var(--faint); padding-block: var(--net-clearance, .5em);
+}
+.net-normal .net-log { margin: 0; border: 0; padding-block: 0 var(--net-tail-gap, 0); }
+.net-incoming .net-peers, .net-incoming .net-controls { display: none; }
+.net-incoming .net-connect {
+ position: relative; inset: auto; transform: none; flex: none; align-self: center; margin: .5em auto;
+}
+@media (max-width: 40em) { .net-normal .net-log-frame { margin-inline: .5em; } }
