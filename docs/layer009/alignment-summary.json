@@ -1,0 +1,12 @@
+{
+  "turns": 265,
+  "words": 5876,
+  "allSuppliedDialoguePreserved": true,
+  "sourceMetadataNotTyped": true,
+  "unknownInterjectionsResolved": 1,
+  "lastWordEnd": 2146.04,
+  "maxAnchorDifference": 2.1000000000000014,
+  "flaggedWords": 245,
+  "zeroDurationWords": 200,
+  "physicalListeningReview": false
+}

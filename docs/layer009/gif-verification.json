@@ -1,0 +1,20 @@
+{
+  "source": "slide-08.png",
+  "gif": "slide-08.gif",
+  "frames": 12,
+  "loop": 0,
+  "durationMs": 2880,
+  "animatedOpticalView": 19,
+  "animatedBounds": [
+    183,
+    228,
+    325,
+    321
+  ],
+  "allOtherRegionsStaticAcrossFrames": true,
+  "originalContentRetained": true,
+  "formatNote": "GIF uses a shared 256-colour palette; the original full-colour PNG remains as the static fallback.",
+  "bytes": 764782,
+  "sourceSha256": "5cd6e79b4fa2e7198abb64ea95e4e00572d91270a6307c44a68bb2115be1c38c",
+  "gifSha256": "6d373ab758ec9c6fa7e031ff3c4a89433abf31cf3e2e524243fbe5adb6bfe42d"
+}

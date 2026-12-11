@@ -1,0 +1,204 @@
+[
+  {
+    "slide": 1,
+    "sourceSha256": "27703c14a8b30ac95733c15a6a460f2c60180eb1bbf15c1aa7c5f59be3918820",
+    "outputSha256": "4893a66e2fa3c50d854a3957d7b1d37b8eb1dd0b73c56fd361d6b88e84b9c384",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": null
+  },
+  {
+    "slide": 2,
+    "sourceSha256": "1e0cf57e9d916f013c1e9ba41db5d385ab9d7f4b77d6c2655d109362218b9fde",
+    "outputSha256": "3b7ee1f2cd47c8949d4aece283fe2fa38a113084c6b1e306caf165ba0548869f",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 02 OF 08",
+      "prefixMatch": 0.8393966274716975,
+      "font": "DejaVuSansMono.ttf",
+      "size": 26,
+      "horizontalScale": 1.0,
+      "origin": [
+        1135,
+        739
+      ],
+      "lightFooter": false
+    }
+  },
+  {
+    "slide": 3,
+    "sourceSha256": "aa79af6945a94dc3a4dc15f4e17d2d7354fdb1de49f82b31004cc886d08ad45d",
+    "outputSha256": "6b5e2ae7bde1a7d681d9fe7ef98b4632ae6d2bf5341f7b1481d22143d69134d0",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 03 OF 08",
+      "prefixMatch": 0.8494726741615792,
+      "font": "DejaVuSansMono.ttf",
+      "size": 26,
+      "horizontalScale": 1.0,
+      "origin": [
+        1135,
+        739
+      ],
+      "lightFooter": false
+    }
+  },
+  {
+    "slide": 4,
+    "sourceSha256": "37da1c04ebe0d4845f558b31d92282f576dc364dd3cbd7d053407d697e15b1ba",
+    "outputSha256": "dae14462dd054c39aaa8b8f56524e6851080a999f20d02979a9d56a3b1afad66",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 04 OF 08",
+      "prefixMatch": 0.7503105580741484,
+      "font": "DejaVuSansMono.ttf",
+      "size": 20,
+      "horizontalScale": 1.1,
+      "origin": [
+        1162,
+        747
+      ],
+      "lightFooter": true
+    }
+  },
+  {
+    "slide": 5,
+    "sourceSha256": "fb4c88f9b962af99b77515e14d0125246fed7079d3157ad521e8c58c7d3e2ebe",
+    "outputSha256": "c5d9e02af8f30154aa9df6acb55373b49c9039fc5297003bc4d55eb75dd9d441",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 05 OF 08",
+      "prefixMatch": 0.7557715665178959,
+      "font": "DejaVuSansMono.ttf",
+      "size": 20,
+      "horizontalScale": 1.1,
+      "origin": [
+        1162,
+        747
+      ],
+      "lightFooter": true
+    }
+  },
+  {
+    "slide": 6,
+    "sourceSha256": "bfa79d9aaa676efa0149f3f3d1f5f745eb4ed95df70bb3853d4e1cca2da4e116",
+    "outputSha256": "b317759ee76eb3a11768d663866817507401c24147c228b64edfa22207590738",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 06 OF 08",
+      "prefixMatch": 0.8737499994539062,
+      "font": "DejaVuSansMono-Bold.ttf",
+      "size": 27,
+      "horizontalScale": 1.0,
+      "origin": [
+        1131,
+        739
+      ],
+      "lightFooter": false
+    }
+  },
+  {
+    "slide": 7,
+    "sourceSha256": "10509cae1afa7056b80f8498e8302009e9b8cbb5f00b2735e4f7e98156facd1f",
+    "outputSha256": "8a0bff48426b2aec590e1d9858e92c6d8b372ae5b12c6c421926ca0d0ffb66fe",
+    "bounds": [
+      1258,
+      739,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": {
+      "text": "SLIDE 07 OF 08",
+      "prefixMatch": 0.7374847365842676,
+      "font": "DejaVuSansMono.ttf",
+      "size": 20,
+      "horizontalScale": 1.1,
+      "origin": [
+        1162,
+        747
+      ],
+      "lightFooter": true
+    }
+  },
+  {
+    "slide": 8,
+    "sourceSha256": "fc2d8077f57ec901081e0c58f4ed535338a65ccf5f3f17dfdf2ac68faecab3ab",
+    "outputSha256": "5cd6e79b4fa2e7198abb64ea95e4e00572d91270a6307c44a68bb2115be1c38c",
+    "bounds": [
+      1258,
+      747,
+      1376,
+      768
+    ],
+    "outsidePatchIdentical": true,
+    "dimensionsPreserved": [
+      1376,
+      768
+    ],
+    "label": null
+  }
+]
